@@ -608,8 +608,8 @@
   <!-- ===== Pagina 1: invito ===== -->
   <div id="pageInvito">
     <header class="hero" id="hero">
-      <img class="sprig tl" src="fiori-alto.png" alt="">
-      <img class="sprig tr" src="fiori-alto.png" alt="">
+      <img class="sprig tl" alt="">
+      <img class="sprig tr" alt="">
       <svg class="scena" viewBox="0 0 800 500" aria-hidden="true"><use href="#scena"/></svg>
       <div class="photo" id="photo"></div>
 
@@ -654,8 +654,8 @@
 
     <div class="box-wrap" id="rsvp">
       <div class="box">
-        <img class="sprig tl" src="fiori-alto.png" alt="">
-        <img class="sprig tr" src="fiori-alto.png" alt="">
+        <img class="sprig tl" alt="">
+        <img class="sprig tr" alt="">
         <h2>Ci siete?</h2>
         <div id="rsvpBody">
           <p><strong>Confermate la vostra presenza.</strong><br><span id="rsvpText"></span></p>
@@ -718,8 +718,8 @@
   <!-- ===== Pagina 2: intolleranze ===== -->
   <div id="pageMenu" hidden>
     <header class="menu-head">
-      <img class="sprig tl" src="fiori-alto.png" alt="">
-      <img class="sprig tr" src="fiori-alto.png" alt="">
+      <img class="sprig tl" alt="">
+      <img class="sprig tr" alt="">
       <a class="back" href="#invito">Torna all’invito</a>
       <h1>Intolleranze e segnalazioni</h1>
       <p>Compilate questo modulo: la segnalazione arriva direttamente a noi.</p>
@@ -829,6 +829,10 @@ const CONFIG = {
 (function(){
   const $ = id => document.getElementById(id);
   const C = CONFIG;
+
+  // Rami fioriti (incorporati nel file, non serve nessuna immagine esterna)
+  const FIORI = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMjcwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImxnQSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2I5Y2RiMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdlOWI3OSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxnQiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2QzZGZjYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzk4YjE5MiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZyBpZD0ibGVhZkEiPgogICAgICA8cGF0aCBkPSJNMCAwQzktNyA5LTIxIDAtMzBDLTktMjEtOS03IDAgMFoiIGZpbGw9InVybCgjbGdBKSIgc3Ryb2tlPSIjNmY4YTZiIiBzdHJva2Utd2lkdGg9Ii4zNSIvPgogICAgICA8cGF0aCBkPSJNMC0xVi0yN00wLThMNC0xM00wLThMLTQtMTNNMC0xNUwzLjUtMTlNMC0xNUwtMy41LTE5IiBmaWxsPSJub25lIiBzdHJva2U9IiM1ZjdkNWMiIHN0cm9rZS13aWR0aD0iLjQiIG9wYWNpdHk9Ii41NSIvPgogICAgPC9nPgogICAgPGcgaWQ9ImxlYWZCIj4KICAgICAgPHBhdGggZD0iTTAgMEM5LTcgOS0yMSAwLTMwQy05LTIxLTktNyAwIDBaIiBmaWxsPSJ1cmwoI2xnQikiIHN0cm9rZT0iIzdhOTU3NiIgc3Ryb2tlLXdpZHRoPSIuMzUiLz4KICAgICAgPHBhdGggZD0iTTAtMVYtMjdNMC04TDQtMTNNMC04TC00LTEzTTAtMTVMMy41LTE5TTAtMTVMLTMuNS0xOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmY4YTZiIiBzdHJva2Utd2lkdGg9Ii40IiBvcGFjaXR5PSIuNSIvPgogICAgPC9nPgoKICAgIDwhLS0gRmlvcmUgY29uIHBldGFsaSBzZnVtYXRpIGUgc3RhbWkgLS0+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InBldGFsRyIgY3g9Ii41IiBjeT0iMSIgcj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2YwZDZjOSIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjZmZmZGY4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHBhdGggaWQ9InBldGFsIiBkPSJNMCAwQy01LjUtMy41LTUuNS0xMiAwLTEzQzUuNS0xMiA1LjUtMy41IDAgMFoiIGZpbGw9InVybCgjcGV0YWxHKSIgc3Ryb2tlPSIjZTFkNGJmIiBzdHJva2Utd2lkdGg9Ii40Ii8+CiAgICA8ZyBpZD0iZmxvd2VyIj4KICAgICAgPHVzZSBocmVmPSIjcGV0YWwiLz4KICAgICAgPHVzZSBocmVmPSIjcGV0YWwiIHRyYW5zZm9ybT0icm90YXRlKDcyKSIvPgogICAgICA8dXNlIGhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMTQ0KSIvPgogICAgICA8dXNlIGhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMjE2KSIvPgogICAgICA8dXNlIGhyZWY9IiNwZXRhbCIgdHJhbnNmb3JtPSJyb3RhdGUoMjg4KSIvPgogICAgICA8Y2lyY2xlIHI9IjIuNCIgZmlsbD0iI2UwYjI1YyIvPgogICAgICA8Y2lyY2xlIHI9IjEuMSIgZmlsbD0iI2IyNjkzZiIvPgogICAgICA8ZyBmaWxsPSIjYzk4YTRmIj4KICAgICAgICA8Y2lyY2xlIGN4PSIzLjMiIGN5PSIwIiByPSIuNTUiLz48Y2lyY2xlIGN4PSIxLjYiIGN5PSIyLjkiIHI9Ii41NSIvPjxjaXJjbGUgY3g9Ii0xLjYiIGN5PSIyLjkiIHI9Ii41NSIvPgogICAgICAgIDxjaXJjbGUgY3g9Ii0zLjMiIGN5PSIwIiByPSIuNTUiLz48Y2lyY2xlIGN4PSItMS42IiBjeT0iLTIuOSIgcj0iLjU1Ii8+PGNpcmNsZSBjeD0iMS42IiBjeT0iLTIuOSIgcj0iLjU1Ii8+CiAgICAgIDwvZz4KICAgIDwvZz4KICAgIDxnIGlkPSJidWQiPgogICAgICA8ZWxsaXBzZSBjeD0iMCIgY3k9Ii00IiByeD0iMi40IiByeT0iNCIgZmlsbD0iI2ZiZjNlYSIgc3Ryb2tlPSIjZTFkNGJmIiBzdHJva2Utd2lkdGg9Ii40Ii8+CiAgICAgIDxwYXRoIGQ9Ik0tMiAtMVEwIC0zIDIgLTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk4YjE5MiIgc3Ryb2tlLXdpZHRoPSIuOCIvPgogICAgPC9nPgoKICAgIDxnIGlkPSJzcHJpZyI+CiAgICAgIDxwYXRoIGQ9Ik02MCAyNThDNTQgMTkwIDcwIDEyMCA1OCAxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmY4YTZiIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZmOGE2YiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICAgICAgPHBhdGggZD0iTTYyIDE3OFE0OCAxNzYgMzggMTc2Ii8+CiAgICAgICAgPHBhdGggZD0iTTYzIDEzMFE3NSAxMjggODQgMTI4Ii8+CiAgICAgICAgPHBhdGggZD0iTTYwIDEwMFE1MCAxMDAgNDIgMTAwIi8+CiAgICAgICAgPHBhdGggZD0iTTU5IDcyUTY4IDcwIDc2IDcwIi8+CiAgICAgICAgPHBhdGggZD0iTTU4IDIyMlE3MiAyMjAgODIgMjE4Ii8+CiAgICAgICAgPHBhdGggZD0iTTYwIDQ1UTcyIDQwIDgwIDMwIi8+CiAgICAgIDwvZz4KICAgICAgPHVzZSBocmVmPSIjbGVhZkEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU3IDIzMikgcm90YXRlKC02MikiLz4KICAgICAgPHVzZSBocmVmPSIjbGVhZkIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU3IDIyNCkgcm90YXRlKDYwKSBzY2FsZSguOTUpIi8+CiAgICAgIDx1c2UgaHJlZj0iI2xlYWZCIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1OCAyMDUpIHJvdGF0ZSgtNTgpIHNjYWxlKC45NSkiLz4KICAgICAgPHVzZSBocmVmPSIjbGVhZkEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU5IDE5Nykgcm90YXRlKDYyKSBzY2FsZSguOSkiLz4KICAgICAgPHVzZSBocmVmPSIjbGVhZkEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYyIDE3OCkgcm90YXRlKC01NSkgc2NhbGUoLjg1KSIvPgogICAgICA8dXNlIGhyZWY9IiNsZWFmQiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjIgMTcwKSByb3RhdGUoNTgpIHNjYWxlKC44NSkiLz4KICAgICAgPHVzZSBocmVmPSIjbGVhZkIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY0IDE1MCkgcm90YXRlKC01NSkgc2NhbGUoLjgpIi8+CiAgICAgIDx1c2UgaHJlZj0iI2xlYWZBIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NCAxNDIpIHJvdGF0ZSg1NSkgc2NhbGUoLjgpIi8+CiAgICAgIDx1c2UgaHJlZj0iI2xlYWZBIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MyAxMjIpIHJvdGF0ZSgtNTIpIHNjYWxlKC43MikiLz4KICAgICAgPHVzZSBocmVmPSIjbGVhZkIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYyIDExNCkgcm90YXRlKDU1KSBzY2FsZSguNzIpIi8+CiAgICAgIDx1c2UgaHJlZj0iI2xlYWZCIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCA5NSkgcm90YXRlKC01MCkgc2NhbGUoLjY1KSIvPgogICAgICA8dXNlIGhyZWY9IiNsZWFmQSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTkgODcpIHJvdGF0ZSg1Mikgc2NhbGUoLjY1KSIvPgogICAgICA8dXNlIGhyZWY9IiNsZWFmQSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTggNjYpIHJvdGF0ZSgtNDUpIHNjYWxlKC41NSkiLz4KICAgICAgPHVzZSBocmVmPSIjbGVhZkIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU4IDU4KSByb3RhdGUoNDgpIHNjYWxlKC41NSkiLz4KICAgICAgPHVzZSBocmVmPSIjbGVhZkEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU4IDEwKSByb3RhdGUoLTYpIHNjYWxlKC41KSIvPgogICAgICA8dXNlIGhyZWY9IiNmbG93ZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM2IDE3Nikgcm90YXRlKDIwKSBzY2FsZSgxLjE1KSIvPgogICAgICA8dXNlIGhyZWY9IiNmbG93ZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg2IDEyOCkgcm90YXRlKC0xNSkgc2NhbGUoMS4wNSkiLz4KICAgICAgPHVzZSBocmVmPSIjZmxvd2VyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MCAxMDApIHJvdGF0ZSg0MCkgc2NhbGUoLjk1KSIvPgogICAgICA8dXNlIGhyZWY9IiNmbG93ZXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc4IDcwKSByb3RhdGUoMTApIHNjYWxlKC44NSkiLz4KICAgICAgPHVzZSBocmVmPSIjZmxvd2VyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NCAyMTgpIHJvdGF0ZSgtMzApIHNjYWxlKDEuMDUpIi8+CiAgICAgIDx1c2UgaHJlZj0iI2J1ZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODEgMzApIHJvdGF0ZSgzNSkiLz4KICAgIDwvZz4KCiAgICA8L2RlZnM+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIwIDI3MCkgcm90YXRlKDE4MCkiPjx1c2UgaHJlZj0iI3NwcmlnIi8+PC9nPjwvc3ZnPg==";
+  document.querySelectorAll("img.sprig").forEach(i => i.src = FIORI);
 
   // Titolo e testi
   document.title = `${C.sposa} & ${C.sposo} – Partecipazione di nozze`;
