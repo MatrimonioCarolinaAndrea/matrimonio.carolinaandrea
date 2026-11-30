@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giulia & Marco – Partecipazione di nozze</title>
+
+<!-- Anteprima che appare quando mandi il link su WhatsApp -->
+<meta property="og:title" content="Giulia & Marco si sposano">
+<meta property="og:description" content="Apri la busta: ti aspettiamo il 12 giugno 2027.">
+<meta property="og:type" content="website">
+<!-- Per mostrare una foto nell'anteprima, carica "anteprima.jpg" nel repository e scrivi qui l'indirizzo completo:
+<meta property="og:image" content="https://TUOUTENTE.github.io/NOMEREPO/anteprima.jpg"> -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#26303b;
+    --muted:#5f6b78;
+    --paper:#fbfaf8;
+    --envelope:#6a7f94;
+    --envelope-deep:#566b80;
+    --envelope-light:#7a8fa3;
+    --sage:#dfe6dc;
+    --wax:#7a2634;
+    --wax-light:#9a3445;
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:"Jost", "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    min-height:100dvh;
+  }
+  body.locked{overflow:hidden}
+  :focus-visible{outline:3px solid var(--wax);outline-offset:4px}
+
+  /* ---------- BUSTA ---------- */
+  #intro{
+    position:fixed;inset:0;z-index:50;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;
+    background:
+      radial-gradient(120% 90% at 50% 0%, #e9eee7 0%, var(--sage) 60%, #cfd9cc 100%);
+    transition:opacity .9s ease, visibility .9s;
+    padding:1.5rem;
+  }
+  #intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+
+  .scene{perspective:1200px}
+  .env{
+    position:relative;
+    width:min(88vw,380px);
+    aspect-ratio:3/2;
+    border:0;background:none;cursor:pointer;
+    display:block;
+    filter:drop-shadow(0 22px 28px rgba(38,48,59,.28));
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .6s ease;
+  }
+  .env:not(.open):hover{transform:translateY(-4px)}
+  .env-back{position:absolute;inset:0;background:var(--envelope-deep);border-radius:5px}
+
+  .card{
+    position:absolute;left:6%;right:6%;top:7%;bottom:7%;
+    background:var(--paper);
+    border-radius:3px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;
+    text-align:center;
+    z-index:1;
+    transition:transform 1s cubic-bezier(.3,.7,.2,1) .55s;
+    padding:1rem;
+  }
+  .card small{font:300 .72rem/1.3 var(--sans);letter-spacing:.04em;color:var(--muted)}
+  .card strong{font:italic 500 clamp(1.5rem,7vw,2rem)/1.1 var(--serif);color:var(--ink)}
+  .env.open .card{transform:translateY(-62%)}
+
+  .pocket{
+    position:absolute;inset:0;z-index:2;
+    background:linear-gradient(180deg,var(--envelope-light),var(--envelope));
+    clip-path:polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+    border-radius:5px;
+  }
+  .flap{
+    position:absolute;left:0;top:0;width:100%;height:58%;z-index:3;
+    background:var(--envelope);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:50% 0;
+    transition:transform .7s cubic-bezier(.5,0,.2,1), background .7s, z-index 0s .35s;
+  }
+  .env.open .flap{transform:rotateX(180deg);background:var(--envelope-deep);z-index:0}
+
+  .seal{
+    position:absolute;left:50%;top:56%;z-index:4;
+    width:22%;aspect-ratio:1;border-radius:50%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle at 35% 30%, var(--wax-light), var(--wax) 70%);
+    box-shadow:0 3px 8px rgba(0,0,0,.35), inset 0 0 0 3px rgba(255,255,255,.08);
+    display:grid;place-items:center;
+    font:italic 500 clamp(.9rem,4.4vw,1.25rem)/1 var(--serif);
+    color:#f1d9dc;
+    transition:opacity .35s, transform .5s;
+  }
+  .env.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+
+  .hint{
+    font:400 1rem/1.4 var(--sans);color:var(--envelope-deep);
+    letter-spacing:.02em;
+    animation:pulse 2.4s ease-in-out infinite;
+    transition:opacity .3s;
+  }
+  .hint.hide{opacity:0;animation:none}
+  @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+  /* ---------- SITO ---------- */
+  main{opacity:0;visibility:hidden;transition:opacity 1s ease .2s}
+  body.revealed main{opacity:1;visibility:visible}
+
+  .hero{
+    min-height:100vh;min-height:100dvh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:4rem 1.5rem 5rem;
+    background:linear-gradient(180deg,var(--sage) 0%, var(--paper) 100%);
+  }
+  .hero p.pre{font:300 1.05rem/1.5 var(--sans);color:var(--muted);margin-bottom:1.2rem}
+  .names{
+    font:italic 400 clamp(3.4rem,15vw,7.5rem)/.95 var(--serif);
+    color:var(--ink);
+  }
+  .names span{display:block;font-size:.42em;font-style:normal;color:var(--wax);margin:.15em 0}
+  .when{font:500 1.15rem/1.5 var(--sans);margin-top:2.2rem}
+  .where{font:300 1.05rem/1.5 var(--sans);color:var(--muted)}
+
+  .countdown{
+    display:flex;gap:clamp(1rem,5vw,2.4rem);justify-content:center;margin-top:2.6rem;
+  }
+  .countdown div{min-width:3.6rem}
+  .countdown b{display:block;font:500 clamp(2rem,8vw,2.8rem)/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+  .countdown i{font:300 .85rem/1.6 var(--sans);font-style:normal;color:var(--muted)}
+
+  section.block{
+    max-width:640px;margin:0 auto;padding:4.5rem 1.5rem 0;
+  }
+  h2{
+    font:italic 500 clamp(2rem,7vw,2.8rem)/1.1 var(--serif);
+    margin-bottom:1.6rem;color:var(--ink);
+  }
+  .msg{font:400 1.3rem/1.7 var(--serif);color:var(--ink)}
+
+  .event{
+    border-left:2px solid var(--wax);
+    padding:.1rem 0 .1rem 1.3rem;margin-bottom:2.4rem;
+  }
+  .event h3{font:500 1.5rem/1.2 var(--serif);margin-bottom:.3rem}
+  .event .time{font:500 1.05rem/1.5 var(--sans);color:var(--wax)}
+  .event p{font:300 1.05rem/1.65 var(--sans);color:var(--ink)}
+  .event a.map{
+    display:inline-block;margin-top:.7rem;
+    font:400 1rem/1.4 var(--sans);color:var(--envelope-deep);
+    text-underline-offset:4px;
+  }
+
+  .facts{display:grid;gap:1.6rem}
+  .facts div h3{font:500 1.25rem/1.3 var(--serif);margin-bottom:.2rem}
+  .facts div p{font:300 1.05rem/1.65 var(--sans);color:var(--ink)}
+
+  .rsvp{
+    margin:5rem auto 0;max-width:640px;padding:0 1.5rem;
+  }
+  .rsvp-box{
+    background:var(--sage);border-radius:6px;padding:2.4rem 1.6rem;text-align:center;
+  }
+  .rsvp-box p{font:300 1.05rem/1.65 var(--sans);margin-bottom:1.6rem}
+  .btn{
+    display:inline-block;background:var(--wax);color:#fff;
+    font:500 1.05rem/1 var(--sans);
+    padding:1.05rem 1.9rem;border-radius:999px;text-decoration:none;
+    transition:background .2s, transform .2s;
+  }
+  .btn:hover{background:var(--wax-light);transform:translateY(-2px)}
+  .rsvp-box small{display:block;margin-top:1.1rem;font:300 .9rem/1.5 var(--sans);color:var(--muted)}
+
+  footer{
+    text-align:center;padding:4.5rem 1.5rem calc(4rem + env(safe-area-inset-bottom,0px));
+    font:italic 400 1.6rem/1.3 var(--serif);color:var(--ink);
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- ================= BUSTA ================= -->
+<div id="intro">
+  <div class="scene">
+    <button class="env" id="env" aria-label="Apri la busta della partecipazione">
+      <div class="env-back"></div>
+      <div class="card">
+        <small>Siete invitati al matrimonio di</small>
+        <strong id="cardNames">Giulia &amp; Marco</strong>
+      </div>
+      <div class="pocket"></div>
+      <div class="flap"></div>
+      <div class="seal" id="sealInit">G&amp;M</div>
+    </button>
+  </div>
+  <p class="hint" id="hint">Tocca la busta per aprirla</p>
+</div>
+
+<!-- ================= SITO ================= -->
+<main>
+  <header class="hero">
+    <p class="pre">Ci sposiamo!</p>
+    <h1 class="names" id="names">Giulia <span>&amp;</span> Marco</h1>
+    <p class="when" id="whenText">Sabato 12 giugno 2027</p>
+    <p class="where" id="whereText">Villa dei Cipressi, Firenze</p>
+    <div class="countdown" id="countdown" aria-label="Giorni mancanti al matrimonio"></div>
+  </header>
+
+  <section class="block">
+    <h2>Un invito per voi</h2>
+    <p class="msg" id="message"></p>
+  </section>
+
+  <section class="block">
+    <h2>Il programma</h2>
+    <div id="events"></div>
+  </section>
+
+  <section class="block">
+    <h2>Da sapere</h2>
+    <div class="facts" id="facts"></div>
+  </section>
+
+  <section class="rsvp">
+    <div class="rsvp-box">
+      <h2>Ci siete?</h2>
+      <p id="rsvpText"></p>
+      <a class="btn" id="rsvpBtn" href="#">Conferma su WhatsApp</a>
+      <small id="rsvpDeadline"></small>
+    </div>
+  </section>
+
+  <footer id="signature"></footer>
+</main>
+
+<script>
+/* =====================================================================
+   MODIFICA SOLO QUESTA PARTE: nomi, date, luoghi, testi.
+   Il resto della pagina si aggiorna da solo.
+   ===================================================================== */
+const CONFIG = {
+  sposa: "Giulia",
+  sposo: "Marco",
+
+  // Data e ora della cerimonia (formato AAAA-MM-GGTHH:MM:SS)
+  dataISO: "2027-06-12T16:00:00",
+  dataTesto: "Sabato 12 giugno 2027",
+  luogoBreve: "Villa dei Cipressi, Firenze",
+
+  messaggio:
+    "Il giorno più bello non lo vogliamo vivere senza di voi. " +
+    "Siamo felici di invitarvi a festeggiare con noi il nostro matrimonio.",
+
+  eventi: [
+    {
+      titolo: "Cerimonia",
+      ora: "Ore 16:00",
+      luogo: "Chiesa di San Miniato al Monte",
+      indirizzo: "Via delle Porte Sante 34, Firenze",
+      note: "Vi chiediamo di arrivare con un po’ di anticipo."
+    },
+    {
+      titolo: "Ricevimento",
+      ora: "Ore 18:30",
+      luogo: "Villa dei Cipressi",
+      indirizzo: "Via dei Cipressi 12, Firenze",
+      note: "Aperitivo in giardino, cena e festa fino a tardi."
+    }
+  ],
+
+  info: [
+    { titolo: "Abbigliamento", testo: "Elegante. Consigliamo scarpe comode per il giardino." },
+    { titolo: "Parcheggio", testo: "È disponibile un parcheggio gratuito presso la villa." },
+    { titolo: "Regalo", testo: "La vostra presenza è il regalo più grande. Se volete farci un pensiero, troverete tutto il necessario scrivendoci." }
+  ],
+
+  // Numero WhatsApp per le conferme: prefisso senza + e senza spazi (Italia = 39)
+  whatsapp: "393331234567",
+  rsvpTesto: "Fateci sapere se potete esserci e se avete intolleranze o esigenze particolari.",
+  rsvpScadenza: "Vi chiediamo di rispondere entro il 30 aprile 2027.",
+
+  firma: "Giulia e Marco"
+};
+/* ===================================================================== */
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const C = CONFIG;
+
+  // Titolo e testi
+  document.title = `${C.sposa} & ${C.sposo} – Partecipazione di nozze`;
+  $("cardNames").textContent = `${C.sposa} & ${C.sposo}`;
+  $("sealInit").textContent = `${C.sposa[0]}&${C.sposo[0]}`;
+  $("names").innerHTML = `${C.sposa} <span>&amp;</span> ${C.sposo}`;
+  $("whenText").textContent = C.dataTesto;
+  $("whereText").textContent = C.luogoBreve;
+  $("message").textContent = C.messaggio;
+  $("rsvpText").textContent = C.rsvpTesto;
+  $("rsvpDeadline").textContent = C.rsvpScadenza;
+  $("signature").textContent = C.firma;
+
+  // Eventi
+  const mapUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  $("events").innerHTML = C.eventi.map(e => `
+    <div class="event">
+      <h3>${e.titolo}</h3>
+      <p class="time">${e.ora}</p>
+      <p>${e.luogo}<br>${e.indirizzo}</p>
+      ${e.note ? `<p>${e.note}</p>` : ""}
+      <a class="map" href="${mapUrl(e.luogo + ", " + e.indirizzo)}" target="_blank" rel="noopener">Apri la mappa</a>
+    </div>`).join("");
+
+  // Info
+  $("facts").innerHTML = C.info.map(i => `<div><h3>${i.titolo}</h3><p>${i.testo}</p></div>`).join("");
+
+  // WhatsApp RSVP
+  const msg = `Ciao ${C.sposa} e ${C.sposo}! Siamo `;
+  $("rsvpBtn").href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+  // Countdown
+  const target = new Date(C.dataISO).getTime();
+  function tick(){
+    const diff = target - Date.now();
+    if (diff <= 0){ $("countdown").innerHTML = ""; return; }
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor(diff%86400000/3600000);
+    const m = Math.floor(diff%3600000/60000);
+    $("countdown").innerHTML =
+      `<div><b>${d}</b><i>giorni</i></div><div><b>${h}</b><i>ore</i></div><div><b>${m}</b><i>minuti</i></div>`;
+  }
+  tick(); setInterval(tick, 30000);
+
+  // Apertura busta
+  const env = $("env"), intro = $("intro"), hint = $("hint");
+  let opened = false;
+  env.addEventListener("click", () => {
+    if (opened) return;
+    opened = true;
+    env.classList.add("open");
+    hint.classList.add("hide");
+    env.setAttribute("aria-label", "Busta aperta");
+    setTimeout(() => {
+      document.body.classList.remove("locked");
+      document.body.classList.add("revealed");
+      intro.classList.add("gone");
+      window.scrollTo(0,0);
+    }, 2100);
+  });
+})();
+</script>
+</body>
+</html>
