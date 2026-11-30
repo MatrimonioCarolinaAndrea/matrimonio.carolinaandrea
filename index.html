@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Giulia & Marco – Partecipazione di nozze</title>
+<meta name="theme-color" content="#efe5d2">
+<title>Carolina & Andrea – Partecipazione di nozze</title>
 
 <!-- Anteprima che appare quando mandi il link su WhatsApp -->
-<meta property="og:title" content="Giulia & Marco si sposano">
-<meta property="og:description" content="Apri la busta: ti aspettiamo il 12 giugno 2027.">
+<meta property="og:title" content="Carolina & Andrea si sposano">
+<meta property="og:description" content="Apri la busta: vi aspettiamo il 2 maggio 2027.">
 <meta property="og:type" content="website">
-<!-- Per mostrare una foto nell'anteprima, carica "anteprima.jpg" nel repository e scrivi qui l'indirizzo completo:
+<!-- Per mostrare una foto nell'anteprima, carica "anteprima.jpg" nel repository, togli i simboli di commento qui sotto e scrivi l'indirizzo completo:
 <meta property="og:image" content="https://TUOUTENTE.github.io/NOMEREPO/anteprima.jpg"> -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,41 +19,71 @@
 
 <style>
   :root{
-    --ink:#26303b;
-    --muted:#5f6b78;
-    --paper:#fbfaf8;
-    --envelope:#6a7f94;
-    --envelope-deep:#566b80;
-    --envelope-light:#7a8fa3;
-    --sage:#dfe6dc;
-    --wax:#7a2634;
-    --wax-light:#9a3445;
+    --bg:#f6efe3;
+    --ink:#4b3f34;
+    --muted:#6b5d4f;
+    --paper:#fbf7ee;
+    --beige:#efe5d2;
+    --beige-deep:#e0d1b6;
+    --line:#cdbfa5;
+    --sage:#a9bca2;
+    --sage-soft:#e3e9dc;
+    --sage-deep:#5f7d5c;
+    --copper:#b2693f;
+    --copper-deep:#8a4c2b;
+    --copper-btn:#9a5833;
     --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
     --sans:"Jost", "Helvetica Neue", Arial, sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
   html{scroll-behavior:smooth}
   body{
     font-family:var(--sans);
     color:var(--ink);
-    background:var(--paper);
+    background:var(--bg);
     -webkit-font-smoothing:antialiased;
     min-height:100vh;
     min-height:100dvh;
   }
   body.locked{overflow:hidden}
-  :focus-visible{outline:3px solid var(--wax);outline-offset:4px}
+  :focus-visible{outline:3px solid var(--copper-deep);outline-offset:4px}
+  svg{display:block}
+
+  /* ---------- Rami fioriti ---------- */
+  .sprig{
+    position:absolute;pointer-events:none;
+    width:clamp(90px,24vw,150px);aspect-ratio:120/260;height:auto;
+    filter:drop-shadow(0 2px 3px rgba(75,63,52,.18));
+  }
+  .sprig.tl{top:-16px;left:-12px;transform:rotate(155deg)}
+  .sprig.tr{top:-16px;right:-12px;transform:scaleX(-1) rotate(155deg)}
+
+  /* ---------- Paesaggio con il faro ---------- */
+  .scena{
+    position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+    width:max(760px,100%);max-width:1100px;aspect-ratio:800/500;height:auto;
+    pointer-events:none;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%);
+            mask-image:linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%);
+  }
+  .photo{display:none}
 
   /* ---------- BUSTA ---------- */
   #intro{
     position:fixed;inset:0;z-index:50;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;
-    background:
-      radial-gradient(120% 90% at 50% 0%, #e9eee7 0%, var(--sage) 60%, #cfd9cc 100%);
+    background:radial-gradient(120% 90% at 50% 0%, #f8f2e6 0%, var(--beige) 60%, var(--beige-deep) 100%);
     transition:opacity .9s ease, visibility .9s;
     padding:1.5rem;
+    overflow:hidden;
   }
   #intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+  #intro .scena-bg{
+    position:absolute;left:0;right:0;bottom:0;width:100%;height:44vh;
+    opacity:.5;pointer-events:none;
+  }
+  #intro .scene,#intro .hint{position:relative;z-index:1}
 
   .scene{perspective:1200px}
   .env{
@@ -61,12 +92,12 @@
     aspect-ratio:3/2;
     border:0;background:none;cursor:pointer;
     display:block;
-    filter:drop-shadow(0 22px 28px rgba(38,48,59,.28));
+    filter:drop-shadow(0 22px 26px rgba(75,63,52,.3));
     -webkit-tap-highlight-color:transparent;
     transition:transform .6s ease;
   }
   .env:not(.open):hover{transform:translateY(-4px)}
-  .env-back{position:absolute;inset:0;background:var(--envelope-deep);border-radius:5px}
+  .env-back{position:absolute;inset:0;background:#a5b99f;border-radius:5px}
 
   .card{
     position:absolute;left:6%;right:6%;top:7%;bottom:7%;
@@ -77,120 +108,204 @@
     z-index:1;
     transition:transform 1s cubic-bezier(.3,.7,.2,1) .55s;
     padding:1rem;
+    box-shadow:inset 0 0 0 1px rgba(75,63,52,.08);
   }
-  .card small{font:300 .72rem/1.3 var(--sans);letter-spacing:.04em;color:var(--muted)}
+  .card small{font:300 .76rem/1.3 var(--sans);letter-spacing:.03em;color:var(--muted)}
   .card strong{font:italic 500 clamp(1.5rem,7vw,2rem)/1.1 var(--serif);color:var(--ink)}
   .env.open .card{transform:translateY(-62%)}
 
   .pocket{
     position:absolute;inset:0;z-index:2;
-    background:linear-gradient(180deg,var(--envelope-light),var(--envelope));
+    background:linear-gradient(180deg,#eadfc8,var(--beige-deep));
     clip-path:polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
     border-radius:5px;
   }
   .flap{
     position:absolute;left:0;top:0;width:100%;height:58%;z-index:3;
-    background:var(--envelope);
+    background:#e6d9c0;
     clip-path:polygon(0 0,100% 0,50% 100%);
     transform-origin:50% 0;
     transition:transform .7s cubic-bezier(.5,0,.2,1), background .7s, z-index 0s .35s;
   }
-  .env.open .flap{transform:rotateX(180deg);background:var(--envelope-deep);z-index:0}
+  .env.open .flap{transform:rotateX(180deg);background:#b9c9b2;z-index:0}
 
   .seal{
     position:absolute;left:50%;top:56%;z-index:4;
     width:22%;aspect-ratio:1;border-radius:50%;
     transform:translate(-50%,-50%);
-    background:radial-gradient(circle at 35% 30%, var(--wax-light), var(--wax) 70%);
-    box-shadow:0 3px 8px rgba(0,0,0,.35), inset 0 0 0 3px rgba(255,255,255,.08);
+    background:radial-gradient(circle at 35% 30%, #e8b088, var(--copper) 55%, var(--copper-deep) 100%);
+    box-shadow:0 3px 8px rgba(60,30,15,.45), inset 0 0 0 3px rgba(255,225,200,.16), inset 0 0 0 7px rgba(138,76,43,.38);
     display:grid;place-items:center;
-    font:italic 500 clamp(.9rem,4.4vw,1.25rem)/1 var(--serif);
-    color:#f1d9dc;
+    font:italic 500 clamp(.85rem,4vw,1.15rem)/1 var(--serif);
+    color:#5a2e16;
+    text-shadow:0 1px 0 rgba(255,220,190,.55);
     transition:opacity .35s, transform .5s;
   }
   .env.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
 
   .hint{
-    font:400 1rem/1.4 var(--sans);color:var(--envelope-deep);
+    font:400 1rem/1.4 var(--sans);color:var(--copper-deep);
     letter-spacing:.02em;
     animation:pulse 2.4s ease-in-out infinite;
     transition:opacity .3s;
   }
   .hint.hide{opacity:0;animation:none}
-  @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+  @keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
 
   /* ---------- SITO ---------- */
   main{opacity:0;visibility:hidden;transition:opacity 1s ease .2s}
   body.revealed main{opacity:1;visibility:visible}
 
   .hero{
+    position:relative;overflow:hidden;
     min-height:100vh;min-height:100dvh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:4rem 1.5rem 5rem;
-    background:linear-gradient(180deg,var(--sage) 0%, var(--paper) 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    text-align:center;padding:5.5rem 1.5rem 360px;
+    background:linear-gradient(180deg,#efe5d2 0%, var(--bg) 60%, #f3ecdd 100%);
   }
+  .hero > *:not(.sprig):not(.scena):not(.photo){position:relative;z-index:2}
+  .hero .sprig,.hero .scena,.hero .photo{z-index:1}
   .hero p.pre{font:300 1.05rem/1.5 var(--sans);color:var(--muted);margin-bottom:1.2rem}
   .names{
-    font:italic 400 clamp(3.4rem,15vw,7.5rem)/.95 var(--serif);
+    font:italic 400 clamp(3.4rem,15vw,7.2rem)/.95 var(--serif);
     color:var(--ink);
   }
-  .names span{display:block;font-size:.42em;font-style:normal;color:var(--wax);margin:.15em 0}
+  .names span{display:block;font-size:.4em;font-style:normal;color:var(--copper);margin:.2em 0}
   .when{font:500 1.15rem/1.5 var(--sans);margin-top:2.2rem}
   .where{font:300 1.05rem/1.5 var(--sans);color:var(--muted)}
 
   .countdown{
-    display:flex;gap:clamp(1rem,5vw,2.4rem);justify-content:center;margin-top:2.6rem;
+    display:flex;gap:clamp(1rem,5vw,2.4rem);justify-content:center;margin-top:2.2rem;
   }
   .countdown div{min-width:3.6rem}
   .countdown b{display:block;font:500 clamp(2rem,8vw,2.8rem)/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
   .countdown i{font:300 .85rem/1.6 var(--sans);font-style:normal;color:var(--muted)}
 
+  /* Se inserisci una tua foto del faro (CONFIG.fotoFaro) sostituisce il disegno */
+  .hero.has-photo .scena{display:none}
+  .hero.has-photo .photo{
+    display:block;position:absolute;left:0;right:0;bottom:0;height:62%;
+    background-size:cover;background-position:center bottom;
+    -webkit-mask-image:linear-gradient(to top,#000 55%,transparent);
+            mask-image:linear-gradient(to top,#000 55%,transparent);
+  }
+
+  @media (min-width:900px){
+    .hero{padding-bottom:30vh}
+    .hero .scena{left:auto;right:2%;transform:none;width:900px}
+    .hero .sprig{width:170px}
+  }
+
+  .divider{
+    max-width:640px;margin:4rem auto 0;padding:0 1.5rem;
+    display:flex;align-items:center;gap:1rem;
+  }
+  .divider::before,.divider::after{content:"";flex:1;border-top:1px solid rgba(178,105,63,.4)}
+
   section.block{
-    max-width:640px;margin:0 auto;padding:4.5rem 1.5rem 0;
+    max-width:640px;margin:0 auto;padding:3.2rem 1.5rem 0;
   }
   h2{
     font:italic 500 clamp(2rem,7vw,2.8rem)/1.1 var(--serif);
     margin-bottom:1.6rem;color:var(--ink);
   }
+  .lead{font:300 1.05rem/1.7 var(--sans);color:var(--ink);margin-bottom:1.6rem}
   .msg{font:400 1.3rem/1.7 var(--serif);color:var(--ink)}
+  .msg + .msg{margin-top:1.2rem;font-style:italic;color:var(--muted)}
 
   .event{
-    border-left:2px solid var(--wax);
+    border-left:2px solid var(--copper);
     padding:.1rem 0 .1rem 1.3rem;margin-bottom:2.4rem;
   }
   .event h3{font:500 1.5rem/1.2 var(--serif);margin-bottom:.3rem}
-  .event .time{font:500 1.05rem/1.5 var(--sans);color:var(--wax)}
+  .event .time{font:500 1.05rem/1.5 var(--sans);color:var(--copper-deep)}
   .event p{font:300 1.05rem/1.65 var(--sans);color:var(--ink)}
   .event a.map{
     display:inline-block;margin-top:.7rem;
-    font:400 1rem/1.4 var(--sans);color:var(--envelope-deep);
+    font:400 1rem/1.4 var(--sans);color:var(--sage-deep);
     text-underline-offset:4px;
   }
 
-  .facts{display:grid;gap:1.6rem}
-  .facts div h3{font:500 1.25rem/1.3 var(--serif);margin-bottom:.2rem}
-  .facts div p{font:300 1.05rem/1.65 var(--sans);color:var(--ink)}
-
-  .rsvp{
-    margin:5rem auto 0;max-width:640px;padding:0 1.5rem;
-  }
-  .rsvp-box{
-    background:var(--sage);border-radius:6px;padding:2.4rem 1.6rem;text-align:center;
-  }
-  .rsvp-box p{font:300 1.05rem/1.65 var(--sans);margin-bottom:1.6rem}
+  /* Pulsanti */
   .btn{
-    display:inline-block;background:var(--wax);color:#fff;
+    display:inline-block;background:var(--copper-btn);color:#fff;
     font:500 1.05rem/1 var(--sans);
     padding:1.05rem 1.9rem;border-radius:999px;text-decoration:none;
-    transition:background .2s, transform .2s;
+    border:2px solid var(--copper-btn);cursor:pointer;
+    transition:background .2s, transform .2s, color .2s;
   }
-  .btn:hover{background:var(--wax-light);transform:translateY(-2px)}
-  .rsvp-box small{display:block;margin-top:1.1rem;font:300 .9rem/1.5 var(--sans);color:var(--muted)}
+  .btn:hover{background:var(--copper-deep);border-color:var(--copper-deep);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--copper-deep)}
+  .btn.ghost:hover{background:var(--copper-btn);color:#fff;border-color:var(--copper-btn)}
+
+  /* Riquadri */
+  .box{
+    position:relative;overflow:hidden;
+    background:var(--sage-soft);border-radius:6px;padding:2.6rem 1.6rem;text-align:center;
+  }
+  .box > *{position:relative;z-index:1}
+  .box .sprig{z-index:0;opacity:.6;width:90px}
+  .box .sprig.tl{top:-26px;left:-18px}
+  .box .sprig.tr{top:-26px;right:-18px}
+  .box h2{margin-bottom:1rem}
+  .box p{font:300 1.05rem/1.65 var(--sans);margin-bottom:1.6rem}
+  .box small{display:block;margin-top:1.1rem;font:300 .9rem/1.5 var(--sans);color:var(--muted)}
+  .box-wrap{max-width:640px;margin:3.2rem auto 0;padding:0 1.5rem}
+
+  /* Regalo */
+  .gift{
+    background:var(--paper);border:1px solid var(--beige-deep);border-radius:6px;
+    padding:1.6rem 1.4rem;display:grid;gap:1.3rem;
+  }
+  .gift dt{font:300 .9rem/1.4 var(--sans);color:var(--muted);margin-bottom:.15rem}
+  .gift dd{font:400 1.1rem/1.5 var(--sans);color:var(--ink);word-break:break-word}
+  .gift .iban{font-weight:500;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .copy{
+    margin-top:.7rem;
+    background:transparent;border:1.5px solid var(--copper-btn);color:var(--copper-deep);
+    font:500 .95rem/1 var(--sans);padding:.7rem 1.2rem;border-radius:999px;cursor:pointer;
+    transition:background .2s,color .2s;
+  }
+  .copy:hover{background:var(--copper-btn);color:#fff}
+
+  /* Pagina intolleranze */
+  .menu-head{
+    position:relative;overflow:hidden;text-align:center;
+    padding:5rem 1.5rem 3rem;
+    background:linear-gradient(180deg,#efe5d2 0%, var(--bg) 100%);
+  }
+  .menu-head > *:not(.sprig){position:relative;z-index:1}
+  .menu-head .sprig{width:90px;z-index:0}
+  .menu-head h1{font:italic 500 clamp(2.4rem,9vw,3.6rem)/1.05 var(--serif);margin:1rem 0 1rem}
+  .menu-head p{font:300 1.05rem/1.7 var(--sans);max-width:30rem;margin:0 auto;color:var(--ink)}
+  .back{font:400 1rem/1.4 var(--sans);color:var(--copper-deep);text-underline-offset:4px}
+
+  .form{max-width:640px;margin:0 auto;padding:1.5rem 1.5rem 0;display:grid;gap:1.6rem}
+  .field{display:grid;gap:.5rem;border:0}
+  .field label,.field legend{font:500 1.05rem/1.4 var(--sans);color:var(--ink)}
+  .field input[type=text],.field input[type=number],.field textarea{
+    width:100%;font:400 1.05rem/1.5 var(--sans);color:var(--ink);
+    background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:.85rem .9rem;
+  }
+  .field textarea{resize:vertical;min-height:7rem}
+  .field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--copper-deep);outline-offset:2px}
+  .checks{display:grid;gap:.5rem}
+  .check{
+    display:flex;align-items:center;gap:.8rem;min-height:48px;
+    background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:.4rem .9rem;
+    font:400 1.02rem/1.4 var(--sans);cursor:pointer;
+  }
+  .check input{width:1.3rem;height:1.3rem;accent-color:var(--copper-btn);flex:none}
+  .err{min-height:1.4rem;font:500 .95rem/1.4 var(--sans);color:#9a2f2f}
+  .form .btn{justify-self:start}
+  .form small{font:300 .9rem/1.5 var(--sans);color:var(--muted)}
 
   footer{
-    text-align:center;padding:4.5rem 1.5rem calc(4rem + env(safe-area-inset-bottom,0px));
-    font:italic 400 1.6rem/1.3 var(--serif);color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;gap:1.2rem;
+    text-align:center;padding:4.5rem 1.5rem calc(3.5rem + env(safe-area-inset-bottom,0px));
   }
+  footer .faro-mini{width:70px;height:auto;aspect-ratio:100/290}
+  footer p{font:italic 400 1.7rem/1.3 var(--serif);color:var(--ink)}
 
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
@@ -200,18 +315,201 @@
 </head>
 <body class="locked">
 
+<!-- ================= Disegni riutilizzati (rami, fiori, paesaggio col faro) ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Foglie con sfumatura e nervature -->
+    <linearGradient id="lgA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9cdb1"/><stop offset="1" stop-color="#7e9b79"/></linearGradient>
+    <linearGradient id="lgB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d3dfcb"/><stop offset="1" stop-color="#98b192"/></linearGradient>
+    <g id="leafA">
+      <path d="M0 0C9-7 9-21 0-30C-9-21-9-7 0 0Z" fill="url(#lgA)" stroke="#6f8a6b" stroke-width=".35"/>
+      <path d="M0-1V-27M0-8L4-13M0-8L-4-13M0-15L3.5-19M0-15L-3.5-19" fill="none" stroke="#5f7d5c" stroke-width=".4" opacity=".55"/>
+    </g>
+    <g id="leafB">
+      <path d="M0 0C9-7 9-21 0-30C-9-21-9-7 0 0Z" fill="url(#lgB)" stroke="#7a9576" stroke-width=".35"/>
+      <path d="M0-1V-27M0-8L4-13M0-8L-4-13M0-15L3.5-19M0-15L-3.5-19" fill="none" stroke="#6f8a6b" stroke-width=".4" opacity=".5"/>
+    </g>
+
+    <!-- Fiore con petali sfumati e stami -->
+    <radialGradient id="petalG" cx=".5" cy="1" r="1">
+      <stop offset="0" stop-color="#f0d6c9"/><stop offset=".55" stop-color="#fffdf8"/><stop offset="1" stop-color="#ffffff"/>
+    </radialGradient>
+    <path id="petal" d="M0 0C-5.5-3.5-5.5-12 0-13C5.5-12 5.5-3.5 0 0Z" fill="url(#petalG)" stroke="#e1d4bf" stroke-width=".4"/>
+    <g id="flower">
+      <use href="#petal"/>
+      <use href="#petal" transform="rotate(72)"/>
+      <use href="#petal" transform="rotate(144)"/>
+      <use href="#petal" transform="rotate(216)"/>
+      <use href="#petal" transform="rotate(288)"/>
+      <circle r="2.4" fill="#e0b25c"/>
+      <circle r="1.1" fill="#b2693f"/>
+      <g fill="#c98a4f">
+        <circle cx="3.3" cy="0" r=".55"/><circle cx="1.6" cy="2.9" r=".55"/><circle cx="-1.6" cy="2.9" r=".55"/>
+        <circle cx="-3.3" cy="0" r=".55"/><circle cx="-1.6" cy="-2.9" r=".55"/><circle cx="1.6" cy="-2.9" r=".55"/>
+      </g>
+    </g>
+    <g id="bud">
+      <ellipse cx="0" cy="-4" rx="2.4" ry="4" fill="#fbf3ea" stroke="#e1d4bf" stroke-width=".4"/>
+      <path d="M-2 -1Q0 -3 2 -1" fill="none" stroke="#98b192" stroke-width=".8"/>
+    </g>
+
+    <g id="sprig">
+      <path d="M60 258C54 190 70 120 58 10" fill="none" stroke="#6f8a6b" stroke-width="1.8" stroke-linecap="round"/>
+      <g fill="none" stroke="#6f8a6b" stroke-width="1.1" stroke-linecap="round">
+        <path d="M62 178Q48 176 38 176"/>
+        <path d="M63 130Q75 128 84 128"/>
+        <path d="M60 100Q50 100 42 100"/>
+        <path d="M59 72Q68 70 76 70"/>
+        <path d="M58 222Q72 220 82 218"/>
+        <path d="M60 45Q72 40 80 30"/>
+      </g>
+      <use href="#leafA" transform="translate(57 232) rotate(-62)"/>
+      <use href="#leafB" transform="translate(57 224) rotate(60) scale(.95)"/>
+      <use href="#leafB" transform="translate(58 205) rotate(-58) scale(.95)"/>
+      <use href="#leafA" transform="translate(59 197) rotate(62) scale(.9)"/>
+      <use href="#leafA" transform="translate(62 178) rotate(-55) scale(.85)"/>
+      <use href="#leafB" transform="translate(62 170) rotate(58) scale(.85)"/>
+      <use href="#leafB" transform="translate(64 150) rotate(-55) scale(.8)"/>
+      <use href="#leafA" transform="translate(64 142) rotate(55) scale(.8)"/>
+      <use href="#leafA" transform="translate(63 122) rotate(-52) scale(.72)"/>
+      <use href="#leafB" transform="translate(62 114) rotate(55) scale(.72)"/>
+      <use href="#leafB" transform="translate(60 95) rotate(-50) scale(.65)"/>
+      <use href="#leafA" transform="translate(59 87) rotate(52) scale(.65)"/>
+      <use href="#leafA" transform="translate(58 66) rotate(-45) scale(.55)"/>
+      <use href="#leafB" transform="translate(58 58) rotate(48) scale(.55)"/>
+      <use href="#leafA" transform="translate(58 10) rotate(-6) scale(.5)"/>
+      <use href="#flower" transform="translate(36 176) rotate(20) scale(1.15)"/>
+      <use href="#flower" transform="translate(86 128) rotate(-15) scale(1.05)"/>
+      <use href="#flower" transform="translate(40 100) rotate(40) scale(.95)"/>
+      <use href="#flower" transform="translate(78 70) rotate(10) scale(.85)"/>
+      <use href="#flower" transform="translate(84 218) rotate(-30) scale(1.05)"/>
+      <use href="#bud" transform="translate(81 30) rotate(35)"/>
+    </g>
+
+    <!-- Paesaggio: gradienti -->
+    <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d3dfd9"/><stop offset=".35" stop-color="#a9c0ba"/><stop offset="1" stop-color="#6f918f"/>
+    </linearGradient>
+    <linearGradient id="cliffG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dccba7"/><stop offset=".5" stop-color="#b7a587"/><stop offset="1" stop-color="#8d7b62"/>
+    </linearGradient>
+    <linearGradient id="towerG" gradientUnits="userSpaceOnUse" x1="453" y1="0" x2="507" y2="0">
+      <stop offset="0" stop-color="#f1e8d4"/><stop offset=".35" stop-color="#fffaf0"/><stop offset=".75" stop-color="#ded1b7"/><stop offset="1" stop-color="#b9a98c"/>
+    </linearGradient>
+    <linearGradient id="glassG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7da"/><stop offset="1" stop-color="#ffd37f"/>
+    </linearGradient>
+    <linearGradient id="domeG" gradientUnits="userSpaceOnUse" x1="461" y1="0" x2="499" y2="0">
+      <stop offset="0" stop-color="#ebb690"/><stop offset=".5" stop-color="#c9824f"/><stop offset="1" stop-color="#8a4c2b"/>
+    </linearGradient>
+    <linearGradient id="beamL" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#e3a070" stop-opacity=".55"/><stop offset="1" stop-color="#e3a070" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beamR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e3a070" stop-opacity=".55"/><stop offset="1" stop-color="#e3a070" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fff0c4" stop-opacity=".95"/><stop offset="1" stop-color="#fff0c4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="hazeG"><stop offset="0" stop-color="#ffdcbc" stop-opacity=".75"/><stop offset="1" stop-color="#ffdcbc" stop-opacity="0"/></radialGradient>
+
+    <!-- Paesaggio: faro su promontorio, mare, gabbiani -->
+    <g id="scena">
+      <ellipse cx="480" cy="335" rx="430" ry="95" fill="url(#hazeG)"/>
+
+      <path d="M480 131L0 92L0 172Z" fill="url(#beamL)"/>
+      <path d="M480 131L800 92L800 172Z" fill="url(#beamR)"/>
+      <circle cx="480" cy="131" r="62" fill="url(#glow)"/>
+
+      <rect x="0" y="330" width="800" height="170" fill="url(#seaG)"/>
+      <ellipse cx="480" cy="332" rx="420" ry="26" fill="url(#hazeG)" opacity=".5"/>
+      <g stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity=".55" fill="none">
+        <path d="M60 350h26"/><path d="M140 372h34"/><path d="M90 400h30"/><path d="M200 420h22"/>
+        <path d="M40 450h36"/><path d="M150 470h28"/><path d="M760 380h24"/><path d="M730 440h30"/><path d="M768 470h20"/>
+      </g>
+      <g stroke="#ffffff" stroke-width="1.2" fill="none" opacity=".35">
+        <path d="M0 384q30-5 60 0t60 0t60 0t60 0"/>
+        <path d="M0 414q30-5 60 0t60 0t60 0t60 0"/>
+        <path d="M0 446q30-5 60 0t60 0t60 0t60 0"/>
+        <path d="M690 400q30-5 60 0t50 0"/><path d="M700 456q30-5 60 0t40 0"/>
+      </g>
+
+      <!-- promontorio -->
+      <path d="M250 500C270 440 330 390 380 352L400 338L570 334C600 340 640 380 680 430C700 460 720 485 740 500Z" fill="url(#cliffG)"/>
+      <path d="M570 334C600 340 640 380 680 430C700 460 720 485 740 500L640 500C640 440 600 380 570 334Z" fill="#5d4a36" opacity=".28"/>
+      <path d="M300 500C310 450 350 400 400 360L430 400C400 430 380 470 380 500Z" fill="#5d4a36" opacity=".18"/>
+      <path d="M380 352L400 338L570 334L540 346L420 350Z" fill="#ffffff" opacity=".25"/>
+      <path d="M470 345L460 400L476 450M540 350L550 410" fill="none" stroke="#6b5842" stroke-width="1.2" opacity=".35"/>
+
+      <!-- vegetazione sul ciglio -->
+      <g>
+        <ellipse cx="398" cy="338" rx="16" ry="7" fill="#8fa88a"/>
+        <ellipse cx="424" cy="336" rx="12" ry="5" fill="#7f9a7b"/>
+        <ellipse cx="545" cy="334" rx="18" ry="7" fill="#8fa88a"/>
+        <ellipse cx="566" cy="337" rx="10" ry="5" fill="#7f9a7b"/>
+        <ellipse cx="386" cy="349" rx="9" ry="4" fill="#7f9a7b"/>
+        <ellipse cx="520" cy="335" rx="9" ry="4" fill="#98b192"/>
+        <g fill="#ffffff" opacity=".9">
+          <circle cx="392" cy="335" r="1.3"/><circle cx="403" cy="337" r="1.2"/><circle cx="541" cy="331" r="1.3"/>
+          <circle cx="550" cy="334" r="1.2"/><circle cx="426" cy="333" r="1.1"/><circle cx="562" cy="334" r="1.1"/>
+        </g>
+      </g>
+
+      <!-- faro -->
+      <ellipse cx="488" cy="334" rx="42" ry="4" fill="#5d4a36" opacity=".28"/>
+      <path d="M453 332L462 150L498 150L507 332Z" fill="url(#towerG)" stroke="#b8a88a" stroke-width=".6"/>
+      <g stroke="#8d7b60" stroke-width="1" opacity=".28" fill="none">
+        <path d="M459.5 200H500.5"/><path d="M456.5 262H503.5"/><path d="M454.6 300H505.4"/>
+      </g>
+      <rect x="476" y="232" width="8" height="16" rx="4" fill="#6f6150" opacity=".85"/>
+      <rect x="477.5" y="234" width="2" height="9" rx="1" fill="#ffffff" opacity=".25"/>
+      <rect x="477" y="276" width="6" height="12" rx="3" fill="#6f6150" opacity=".85"/>
+      <path d="M472 332V316a8 8 0 0 1 16 0V332Z" fill="#6b4a30"/>
+      <path d="M474 332V317a6 6 0 0 1 6-6" fill="none" stroke="#fff" stroke-width=".8" opacity=".2"/>
+
+      <ellipse cx="480" cy="152" rx="32" ry="5" fill="#d9ccb2"/>
+      <rect x="448" y="147" width="64" height="6" fill="#efe6d2" stroke="#b8a88a" stroke-width=".6"/>
+      <g stroke="#8d7b60" stroke-width=".9" fill="none">
+        <path d="M451 147V136M457 147V136M463 147V136M469 147V136M475 147V136M481 147V136M487 147V136M493 147V136M499 147V136M505 147V136M511 147V136"/>
+        <path d="M448 136H512" stroke-width="1.3"/>
+      </g>
+      <rect x="465" y="108" width="30" height="39" fill="url(#glassG)" stroke="#8d7b60" stroke-width=".8"/>
+      <path d="M472.5 108V147M480 108V147M487.5 108V147" stroke="#8d7b60" stroke-width=".8" fill="none"/>
+      <circle cx="480" cy="128" r="7" fill="#fffbe8" opacity=".9"/>
+      <path d="M461 108Q480 80 499 108Z" fill="url(#domeG)" stroke="#6e3a1f" stroke-width=".5"/>
+      <rect x="462" y="106" width="36" height="4" fill="#8a4c2b"/>
+      <path d="M480 82V68" stroke="#6e3a1f" stroke-width="1.2"/>
+      <circle cx="480" cy="66" r="2.5" fill="#b2693f"/>
+
+      <!-- schiuma e scogli -->
+      <g>
+        <ellipse cx="222" cy="480" rx="15" ry="8" fill="#9a8a72"/>
+        <ellipse cx="192" cy="492" rx="10" ry="5" fill="#8d7b62"/>
+        <ellipse cx="222" cy="487" rx="22" ry="4" fill="#ffffff" opacity=".7"/>
+        <ellipse cx="252" cy="497" rx="20" ry="4" fill="#ffffff" opacity=".75"/>
+        <ellipse cx="745" cy="497" rx="22" ry="4" fill="#ffffff" opacity=".75"/>
+        <ellipse cx="715" cy="480" rx="12" ry="3" fill="#ffffff" opacity=".55"/>
+      </g>
+
+      <g fill="none" stroke="#6b5d4f" stroke-width="1.5" stroke-linecap="round">
+        <path d="M150 120q8-7 16 0q8-7 16 0"/><path d="M205 150q6-5 12 0q6-5 12 0"/><path d="M690 100q7-6 14 0q7-6 14 0"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
 <!-- ================= BUSTA ================= -->
 <div id="intro">
+  <svg class="scena-bg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#scena"/></svg>
+
   <div class="scene">
     <button class="env" id="env" aria-label="Apri la busta della partecipazione">
       <div class="env-back"></div>
       <div class="card">
         <small>Siete invitati al matrimonio di</small>
-        <strong id="cardNames">Giulia &amp; Marco</strong>
+        <strong id="cardNames">Carolina &amp; Andrea</strong>
       </div>
       <div class="pocket"></div>
       <div class="flap"></div>
-      <div class="seal" id="sealInit">G&amp;M</div>
+      <div class="seal" id="sealInit">C&amp;A</div>
     </button>
   </div>
   <p class="hint" id="hint">Tocca la busta per aprirla</p>
@@ -219,88 +517,178 @@
 
 <!-- ================= SITO ================= -->
 <main>
-  <header class="hero">
-    <p class="pre">Ci sposiamo!</p>
-    <h1 class="names" id="names">Giulia <span>&amp;</span> Marco</h1>
-    <p class="when" id="whenText">Sabato 12 giugno 2027</p>
-    <p class="where" id="whereText">Villa dei Cipressi, Firenze</p>
-    <div class="countdown" id="countdown" aria-label="Giorni mancanti al matrimonio"></div>
-  </header>
 
-  <section class="block">
-    <h2>Un invito per voi</h2>
-    <p class="msg" id="message"></p>
-  </section>
+  <!-- ===== Pagina 1: invito ===== -->
+  <div id="pageInvito">
+    <header class="hero" id="hero">
+      <svg class="sprig tl" viewBox="0 0 120 260" aria-hidden="true"><use href="#sprig"/></svg>
+      <svg class="sprig tr" viewBox="0 0 120 260" aria-hidden="true"><use href="#sprig"/></svg>
+      <svg class="scena" viewBox="0 0 800 500" aria-hidden="true"><use href="#scena"/></svg>
+      <div class="photo" id="photo"></div>
 
-  <section class="block">
-    <h2>Il programma</h2>
-    <div id="events"></div>
-  </section>
+      <p class="pre">Ci sposiamo!</p>
+      <h1 class="names" id="names">Carolina <span>&amp;</span> Andrea</h1>
+      <p class="when" id="whenText">Domenica 2 maggio 2027</p>
+      <p class="where" id="whereText">Scanzorosciate, Bergamo</p>
+      <div class="countdown" id="countdown" aria-label="Tempo mancante al matrimonio"></div>
+    </header>
 
-  <section class="block">
-    <h2>Da sapere</h2>
-    <div class="facts" id="facts"></div>
-  </section>
+    <div class="divider" aria-hidden="true"><svg width="30" height="30" viewBox="-14 -14 28 28"><use href="#flower"/></svg></div>
 
-  <section class="rsvp">
-    <div class="rsvp-box">
-      <h2>Ci siete?</h2>
-      <p id="rsvpText"></p>
-      <a class="btn" id="rsvpBtn" href="#">Conferma su WhatsApp</a>
-      <small id="rsvpDeadline"></small>
+    <section class="block">
+      <h2>Un invito per voi</h2>
+      <p class="msg" id="message"></p>
+      <p class="msg" id="story"></p>
+    </section>
+
+    <div class="divider" aria-hidden="true"><svg width="30" height="30" viewBox="-14 -14 28 28"><use href="#flower"/></svg></div>
+
+    <section class="block">
+      <h2>Il programma</h2>
+      <div id="events"></div>
+    </section>
+
+    <div class="box-wrap">
+      <div class="box">
+        <svg class="sprig tl" viewBox="0 0 120 260" aria-hidden="true"><use href="#sprig"/></svg>
+        <svg class="sprig tr" viewBox="0 0 120 260" aria-hidden="true"><use href="#sprig"/></svg>
+        <h2>Ci siete?</h2>
+        <p id="rsvpText"></p>
+        <a class="btn" id="rsvpBtn" href="#">Conferma su WhatsApp</a>
+        <small id="rsvpDeadline"></small>
+      </div>
     </div>
-  </section>
 
-  <footer id="signature"></footer>
+    <div class="box-wrap">
+      <div class="box" style="background:var(--beige)">
+        <h2>Intolleranze e allergie</h2>
+        <p>Scriveteci se avete intolleranze, allergie o un menù particolare, così non ci dimentichiamo di nessuno.</p>
+        <a class="btn ghost" href="#intolleranze">Compila la segnalazione</a>
+      </div>
+    </div>
+
+    <div class="divider" aria-hidden="true"><svg width="30" height="30" viewBox="-14 -14 28 28"><use href="#flower"/></svg></div>
+
+    <section class="block" id="regalo">
+      <h2>Regalo</h2>
+      <p class="lead" id="giftText"></p>
+      <dl class="gift">
+        <div><dt>Intestato a</dt><dd id="giftName"></dd></div>
+        <div>
+          <dt>IBAN</dt>
+          <dd class="iban" id="giftIban"></dd>
+          <button class="copy" id="copyIban" type="button">Copia IBAN</button>
+        </div>
+        <div><dt>Causale</dt><dd id="giftCausale"></dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <!-- ===== Pagina 2: intolleranze ===== -->
+  <div id="pageMenu" hidden>
+    <header class="menu-head">
+      <svg class="sprig tl" viewBox="0 0 120 260" aria-hidden="true"><use href="#sprig"/></svg>
+      <svg class="sprig tr" viewBox="0 0 120 260" aria-hidden="true"><use href="#sprig"/></svg>
+      <a class="back" href="#invito">Torna all’invito</a>
+      <h1>Intolleranze e segnalazioni</h1>
+      <p>Compilate questo modulo: si apre WhatsApp con il messaggio già pronto, vi basta premere invio.</p>
+    </header>
+
+    <div class="form">
+      <div class="field">
+        <label for="fNome">Nome e cognome</label>
+        <input id="fNome" type="text" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="fNum">Per quante persone è la segnalazione?</label>
+        <input id="fNum" type="number" min="1" max="10" value="1" inputmode="numeric">
+      </div>
+
+      <fieldset class="field">
+        <legend>Cosa dobbiamo segnalare?</legend>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="seg" value="Celiachia o senza glutine"> Celiachia o senza glutine</label>
+          <label class="check"><input type="checkbox" name="seg" value="Senza lattosio"> Senza lattosio</label>
+          <label class="check"><input type="checkbox" name="seg" value="Menù vegetariano"> Menù vegetariano</label>
+          <label class="check"><input type="checkbox" name="seg" value="Menù vegano"> Menù vegano</label>
+          <label class="check"><input type="checkbox" name="seg" value="Allergia a frutta a guscio"> Allergia a frutta a guscio</label>
+          <label class="check"><input type="checkbox" name="seg" value="Allergia a pesce o crostacei"> Allergia a pesce o crostacei</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="fNote">Altro e dettagli</label>
+        <textarea id="fNote" rows="4" placeholder="Ad esempio: chi ha l’intolleranza e cosa deve evitare"></textarea>
+      </div>
+
+      <p class="err" id="fErr" role="alert"></p>
+      <button class="btn" id="fSend" type="button">Invia su WhatsApp</button>
+      <small>Il messaggio arriva direttamente a noi. Non viene salvato da nessuna parte.</small>
+    </div>
+  </div>
+
+  <footer>
+    <svg class="faro-mini" viewBox="430 62 100 290" aria-hidden="true"><use href="#scena"/></svg>
+    <p class="sig"></p>
+  </footer>
 </main>
 
 <script>
 /* =====================================================================
-   MODIFICA SOLO QUESTA PARTE: nomi, date, luoghi, testi.
+   MODIFICA SOLO QUESTA PARTE: nomi, date, luoghi, testi, IBAN.
    Il resto della pagina si aggiorna da solo.
+   Controlla in particolare le voci segnate con "DA CONTROLLARE".
    ===================================================================== */
 const CONFIG = {
-  sposa: "Giulia",
-  sposo: "Marco",
+  sposa: "Carolina",
+  sposo: "Andrea",
 
   // Data e ora della cerimonia (formato AAAA-MM-GGTHH:MM:SS)
-  dataISO: "2027-06-12T16:00:00",
-  dataTesto: "Sabato 12 giugno 2027",
-  luogoBreve: "Villa dei Cipressi, Firenze",
+  dataISO: "2027-05-02T11:00:00",            // DA CONTROLLARE: ora della cerimonia
+  dataTesto: "Domenica 2 maggio 2027",
+  luogoBreve: "Scanzorosciate, Bergamo",
+
+  // Se hai una foto del faro di Lampedusa, caricala nel repository (es. "faro.jpg")
+  // e scrivi qui il nome: sostituirà il disegno nella prima schermata.
+  fotoFaro: "",
 
   messaggio:
     "Il giorno più bello non lo vogliamo vivere senza di voi. " +
     "Siamo felici di invitarvi a festeggiare con noi il nostro matrimonio.",
+  storia:
+    "Davanti al faro di Lampedusa è arrivata la proposta. " +
+    "Ora vorremmo dire il nostro sì insieme a chi ci vuole bene.",
 
   eventi: [
     {
       titolo: "Cerimonia",
-      ora: "Ore 16:00",
-      luogo: "Chiesa di San Miniato al Monte",
-      indirizzo: "Via delle Porte Sante 34, Firenze",
+      ora: "Ore 11:00",                       // DA CONTROLLARE
+      luogo: "Chiesa di Santa Maria",
+      indirizzo: "",                          // DA COMPLETARE: es. "Via Roma 1, Scanzorosciate". Se vuoto, il link alla mappa non compare.
       note: "Vi chiediamo di arrivare con un po’ di anticipo."
     },
     {
       titolo: "Ricevimento",
-      ora: "Ore 18:30",
-      luogo: "Villa dei Cipressi",
-      indirizzo: "Via dei Cipressi 12, Firenze",
-      note: "Aperitivo in giardino, cena e festa fino a tardi."
+      ora: "Ore 13:30",                       // DA CONTROLLARE
+      luogo: "Tenuta Serradesca",
+      indirizzo: "Scanzorosciate (BG)",       // Meglio con la via completa
+      note: "Vi aspettiamo per festeggiare insieme."
     }
   ],
 
-  info: [
-    { titolo: "Abbigliamento", testo: "Elegante. Consigliamo scarpe comode per il giardino." },
-    { titolo: "Parcheggio", testo: "È disponibile un parcheggio gratuito presso la villa." },
-    { titolo: "Regalo", testo: "La vostra presenza è il regalo più grande. Se volete farci un pensiero, troverete tutto il necessario scrivendoci." }
-  ],
+  // Regalo
+  regaloTesto: "Il regalo più bello è avervi con noi. Se desiderate farci un pensiero, potete usare questo IBAN.",
+  intestatario: "Carolina COGNOME e Andrea COGNOME",   // DA CAMBIARE
+  iban: "IT00 X000 0000 0000 0000 0000 000",           // DA CAMBIARE con il vostro IBAN
+  causale: "Regalo di nozze Carolina e Andrea",
 
-  // Numero WhatsApp per le conferme: prefisso senza + e senza spazi (Italia = 39)
-  whatsapp: "393331234567",
-  rsvpTesto: "Fateci sapere se potete esserci e se avete intolleranze o esigenze particolari.",
-  rsvpScadenza: "Vi chiediamo di rispondere entro il 30 aprile 2027.",
+  // Numero WhatsApp per conferme e segnalazioni: prefisso senza + e senza spazi (Italia = 39)
+  whatsapp: "393331234567",                   // DA CAMBIARE con il vostro numero
+  rsvpTesto: "Fateci sapere se potete esserci.",
+  rsvpScadenza: "Vi chiediamo di rispondere entro il 2 aprile 2027.",   // DA CONTROLLARE
 
-  firma: "Giulia e Marco"
+  firma: "Carolina e Andrea"
 };
 /* ===================================================================== */
 
@@ -316,9 +704,16 @@ const CONFIG = {
   $("whenText").textContent = C.dataTesto;
   $("whereText").textContent = C.luogoBreve;
   $("message").textContent = C.messaggio;
+  $("story").textContent = C.storia;
   $("rsvpText").textContent = C.rsvpTesto;
   $("rsvpDeadline").textContent = C.rsvpScadenza;
-  $("signature").textContent = C.firma;
+  document.querySelectorAll(".sig").forEach(el => el.textContent = C.firma);
+
+  // Foto del faro (facoltativa)
+  if (C.fotoFaro){
+    $("hero").classList.add("has-photo");
+    $("photo").style.backgroundImage = `url("${C.fotoFaro}")`;
+  }
 
   // Eventi
   const mapUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
@@ -326,17 +721,50 @@ const CONFIG = {
     <div class="event">
       <h3>${e.titolo}</h3>
       <p class="time">${e.ora}</p>
-      <p>${e.luogo}<br>${e.indirizzo}</p>
+      <p>${e.luogo}${e.indirizzo ? "<br>" + e.indirizzo : ""}</p>
       ${e.note ? `<p>${e.note}</p>` : ""}
-      <a class="map" href="${mapUrl(e.luogo + ", " + e.indirizzo)}" target="_blank" rel="noopener">Apri la mappa</a>
+      ${e.indirizzo ? `<a class="map" href="${mapUrl(e.luogo + ", " + e.indirizzo)}" target="_blank" rel="noopener">Apri la mappa</a>` : ""}
     </div>`).join("");
 
-  // Info
-  $("facts").innerHTML = C.info.map(i => `<div><h3>${i.titolo}</h3><p>${i.testo}</p></div>`).join("");
+  // Regalo
+  $("giftText").textContent = C.regaloTesto;
+  $("giftName").textContent = C.intestatario;
+  $("giftIban").textContent = C.iban;
+  $("giftCausale").textContent = C.causale;
+  $("copyIban").addEventListener("click", async () => {
+    const btn = $("copyIban");
+    const text = C.iban.replace(/\s+/g, "");
+    try{
+      await navigator.clipboard.writeText(text);
+    }catch(e){
+      const t = document.createElement("textarea");
+      t.value = text; document.body.appendChild(t); t.select();
+      try{ document.execCommand("copy"); }catch(_){}
+      t.remove();
+    }
+    btn.textContent = "IBAN copiato";
+    setTimeout(() => btn.textContent = "Copia IBAN", 2200);
+  });
 
-  // WhatsApp RSVP
-  const msg = `Ciao ${C.sposa} e ${C.sposo}! Siamo `;
-  $("rsvpBtn").href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
+  // WhatsApp: conferma presenza
+  const wa = text => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
+  $("rsvpBtn").href = wa(`Ciao ${C.sposa} e ${C.sposo}! Siamo `);
+
+  // WhatsApp: intolleranze
+  $("fSend").addEventListener("click", () => {
+    const nome = $("fNome").value.trim();
+    const n = Math.max(1, parseInt($("fNum").value, 10) || 1);
+    const voci = [...document.querySelectorAll('input[name="seg"]:checked')].map(i => i.value);
+    const note = $("fNote").value.trim();
+    const err = $("fErr");
+    if (!nome){ err.textContent = "Scrivi il tuo nome e cognome."; $("fNome").focus(); return; }
+    if (!voci.length && !note){ err.textContent = "Seleziona almeno una voce oppure scrivi una nota."; return; }
+    err.textContent = "";
+    let msg = `Ciao ${C.sposa} e ${C.sposo}! Sono ${nome}. Segnalazione per ${n} ${n === 1 ? "persona" : "persone"}:`;
+    if (voci.length) msg += "\n- " + voci.join("\n- ");
+    if (note) msg += `\nNote: ${note}`;
+    window.open(wa(msg), "_blank", "noopener");
+  });
 
   // Countdown
   const target = new Date(C.dataISO).getTime();
@@ -350,6 +778,16 @@ const CONFIG = {
       `<div><b>${d}</b><i>giorni</i></div><div><b>${h}</b><i>ore</i></div><div><b>${m}</b><i>minuti</i></div>`;
   }
   tick(); setInterval(tick, 30000);
+
+  // Due pagine nello stesso file: invito e intolleranze
+  function route(){
+    const menu = location.hash === "#intolleranze";
+    $("pageInvito").hidden = menu;
+    $("pageMenu").hidden = !menu;
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
 
   // Apertura busta
   const env = $("env"), intro = $("intro"), hint = $("hint");
