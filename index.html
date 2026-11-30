@@ -132,17 +132,13 @@
 
   .seal{
     position:absolute;left:50%;top:56%;z-index:4;
-    width:22%;aspect-ratio:1;border-radius:50%;
-    transform:translate(-50%,-50%);
-    background:radial-gradient(circle at 35% 30%, #e8b088, var(--copper) 55%, var(--copper-deep) 100%);
-    box-shadow:0 3px 8px rgba(60,30,15,.45), inset 0 0 0 3px rgba(255,225,200,.16), inset 0 0 0 7px rgba(138,76,43,.38);
-    display:grid;place-items:center;
-    font:400 clamp(2rem,8vw,2.7rem)/1 "Parisienne",cursive;
-    letter-spacing:.04em;color:#542b19;
-    text-shadow:0 1px 0 rgba(255,220,190,.55);
+    width:26%;aspect-ratio:1;
+    transform:translate(-50%,-50%) rotate(-6deg);
+    filter:drop-shadow(0 4px 5px rgba(45,12,6,.5)) drop-shadow(0 1px 1px rgba(45,12,6,.6));
     transition:opacity .35s, transform .5s;
   }
-  .env.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+  .seal svg{width:100%;height:100%;overflow:visible}
+  .env.open .seal{opacity:0;transform:translate(-50%,-50%) rotate(-6deg) scale(.6)}
 
   .hint{
     font:400 1rem/1.4 var(--sans);color:var(--copper-deep);
@@ -172,7 +168,7 @@
     color:var(--ink);
   }
   .names span{display:block;font-size:.4em;font-style:normal;color:var(--copper);margin:.2em 0}
-  .when{font:italic 500 clamp(2rem,8vw,3rem)/1.2 var(--serif);margin-top:1.6rem;color:var(--ink)}
+  .when{font:italic 500 clamp(3rem,14vw,5.6rem)/1.05 var(--serif);margin-top:1.4rem;color:var(--ink)}
   .where{display:none}
 
   .countdown{
@@ -218,7 +214,9 @@
     border-left:2px solid var(--copper);
     padding:.1rem 0 .1rem 1.3rem;margin-bottom:2.4rem;
   }
-  .event h3{font:500 1.5rem/1.2 var(--serif);margin-bottom:.3rem}
+  .event .head{display:flex;align-items:center;gap:.8rem;margin-bottom:.4rem}
+  .event h3{font:500 1.5rem/1.2 var(--serif)}
+  .event .ico{flex:none;width:46px;height:46px;color:var(--copper-deep)}
   .event .time{font:500 1.05rem/1.5 var(--sans);color:var(--copper-deep)}
   .event p{font:300 1.05rem/1.65 var(--sans);color:var(--ink)}
   .event a.map{
@@ -254,22 +252,6 @@
   .box small{display:block;margin-top:.75rem;font:300 .9rem/1.5 var(--sans);color:var(--muted)}
   .box-wrap{max-width:640px;margin:1.35rem auto 0;padding:0 1.5rem}
 
-  /* Partecipazione in stile carta avorio */
-  .invitation-card{
-    position:relative;max-width:640px;margin:2.8rem auto 0;padding:2.5rem 1.6rem;
-    text-align:center;background:var(--paper);border:1px solid var(--line);
-    outline:1px solid rgba(205,191,165,.65);outline-offset:-8px;
-    box-shadow:0 12px 30px rgba(75,63,52,.06);overflow:hidden;
-  }
-  .invitation-card .sprig{width:clamp(105px,26vw,165px);opacity:.9}
-  .invitation-card .sprig.tl{top:-8px;left:-8px}
-  .invitation-card .sprig.tr{top:-8px;right:-8px}
-  .invitation-card .invitation-kicker{font:400 .85rem/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:1rem 0}
-  .invitation-card h2{font:400 clamp(2.5rem,10vw,4rem)/1.05 "Parisienne",cursive;margin:1.2rem 0 .4rem}
-  .invitation-card .invitation-date{font:italic 500 clamp(1.7rem,7vw,2.4rem)/1.2 var(--serif);margin:1.2rem 0;color:var(--copper-deep)}
-  .invitation-card .ornament{width:115px;height:1px;background:var(--line);margin:1.2rem auto}
-  .invitation-card p{font:400 1.05rem/1.7 var(--serif);color:var(--ink)}
-
   .gallery{max-width:760px;margin:0 auto;padding:3rem 1.5rem 0;text-align:center}
   .gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
   .photo-placeholder{
@@ -283,6 +265,21 @@
   .qr-wrap{max-width:640px;margin:2.5rem auto 0;padding:0 1.5rem}
   .qr-card{background:var(--paper);border:1px solid var(--line);padding:1.7rem;text-align:center}
   .qr-placeholder{width:156px;aspect-ratio:1;margin:1rem auto;border:1px dashed #a99a80;background:repeating-linear-gradient(45deg,#f4efe5,#f4efe5 6px,#ebe3d5 6px,#ebe3d5 12px);display:grid;place-items:center;color:var(--muted);font:500 .9rem var(--sans)}
+
+  /* Regalo a scomparsa */
+  .gift-toggle{border-top:1px solid rgba(178,105,63,.4);border-bottom:1px solid rgba(178,105,63,.4)}
+  .gift-toggle summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+    padding:.9rem 0;-webkit-tap-highlight-color:transparent;
+  }
+  .gift-toggle summary::-webkit-details-marker{display:none}
+  .gift-toggle summary h2{margin:0}
+  .gift-toggle .chev{
+    width:.8rem;height:.8rem;border-right:2px solid var(--copper-deep);border-bottom:2px solid var(--copper-deep);
+    transform:rotate(45deg) translateY(-3px);transition:transform .3s;margin-right:.4rem;
+  }
+  .gift-toggle[open] .chev{transform:rotate(-135deg) translateY(-3px)}
+  .gift-body{padding:.6rem 0 1.6rem}
 
   /* Regalo */
   .gift{
@@ -299,6 +296,15 @@
     transition:background .2s,color .2s;
   }
   .copy:hover{background:var(--copper-btn);color:#fff}
+
+  /* Modulo conferma presenza */
+  .rsvp-form{display:grid;gap:1.3rem;text-align:left;margin-top:1.4rem}
+  .rsvp-form .btn{justify-self:center}
+  .opt{font-weight:300;color:var(--muted)}
+  .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+  .check:has(input:checked){border-color:var(--copper-btn);background:#fff}
+  .box p.done{font:400 1.25rem/1.6 var(--serif);margin:1rem 0 0}
+  .btn[disabled]{opacity:.6;cursor:wait;transform:none}
 
   /* Pagina intolleranze */
   .menu-head{
@@ -330,6 +336,7 @@
   .check input{width:1.3rem;height:1.3rem;accent-color:var(--copper-btn);flex:none}
   .err{min-height:1.4rem;font:500 .95rem/1.4 var(--sans);color:#9a2f2f}
   .form .btn{justify-self:start}
+  .form .done{font:400 1.25rem/1.6 var(--serif);color:var(--ink)}
   .form small{font:300 .9rem/1.5 var(--sans);color:var(--muted)}
 
   footer{
@@ -541,7 +548,52 @@
       </div>
       <div class="pocket"></div>
       <div class="flap"></div>
-      <div class="seal" id="sealInit">C&amp;A</div>
+      <div class="seal" id="sealInit">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <radialGradient id="waxBody" cx=".34" cy=".28" r=".95">
+              <stop offset="0" stop-color="#c95a40"/>
+              <stop offset=".45" stop-color="#9c3320"/>
+              <stop offset="1" stop-color="#5a160b"/>
+            </radialGradient>
+            <radialGradient id="waxPress" cx=".62" cy=".7" r=".85">
+              <stop offset="0" stop-color="#a73c27"/>
+              <stop offset="1" stop-color="#6f1e11"/>
+            </radialGradient>
+            <linearGradient id="waxLetter" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#bd4c34"/>
+              <stop offset="1" stop-color="#8a2a18"/>
+            </linearGradient>
+            <filter id="waxTex" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7" result="n"/>
+              <feColorMatrix in="n" type="matrix" values="0 0 0 0 .15  0 0 0 0 .02  0 0 0 0 0  0 0 0 .9 -.28" result="speck"/>
+              <feComposite in="speck" in2="SourceGraphic" operator="in" result="speckIn"/>
+              <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="speckIn"/></feMerge>
+            </filter>
+            <filter id="waxBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
+            <filter id="waxBlurS" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".5"/></filter>
+          </defs>
+          <!-- corpo irregolare della lacca -->
+          <path d="M94.8 50.0C95.2 54.1 94.3 58.5 93.4 62.8C92.5 67.0 91.5 71.5 89.4 75.3C87.3 79.1 84.1 82.6 80.8 85.6C77.5 88.5 73.7 91.4 69.6 93.0C65.6 94.5 60.8 94.9 56.5 94.9C52.2 95.0 48.0 93.8 43.8 93.2C39.6 92.5 35.2 92.4 31.3 91.0C27.3 89.5 23.5 87.1 20.2 84.4C16.8 81.8 13.0 78.7 11.1 75.0C9.1 71.3 9.4 66.3 8.5 62.2C7.7 58.0 5.9 54.1 5.9 50.0C5.9 45.9 7.9 42.2 8.6 37.8C9.2 33.5 7.6 27.7 9.5 24.0C11.4 20.2 16.2 17.5 20.0 15.3C23.8 13.2 28.3 12.9 32.1 10.9C36.0 8.9 39.2 4.6 43.3 3.4C47.4 2.1 52.4 2.6 56.7 3.4C61.0 4.3 65.1 6.4 69.0 8.5C72.8 10.5 76.9 12.6 79.8 15.6C82.7 18.6 84.7 22.8 86.6 26.5C88.5 30.2 89.8 34.0 91.1 37.9C92.5 41.8 94.4 45.9 94.8 50.0Z" fill="url(#waxBody)" filter="url(#waxTex)"/>
+          <path d="M94.8 50.0C95.2 54.1 94.3 58.5 93.4 62.8C92.5 67.0 91.5 71.5 89.4 75.3C87.3 79.1 84.1 82.6 80.8 85.6C77.5 88.5 73.7 91.4 69.6 93.0C65.6 94.5 60.8 94.9 56.5 94.9C52.2 95.0 48.0 93.8 43.8 93.2C39.6 92.5 35.2 92.4 31.3 91.0C27.3 89.5 23.5 87.1 20.2 84.4C16.8 81.8 13.0 78.7 11.1 75.0C9.1 71.3 9.4 66.3 8.5 62.2C7.7 58.0 5.9 54.1 5.9 50.0C5.9 45.9 7.9 42.2 8.6 37.8C9.2 33.5 7.6 27.7 9.5 24.0C11.4 20.2 16.2 17.5 20.0 15.3C23.8 13.2 28.3 12.9 32.1 10.9C36.0 8.9 39.2 4.6 43.3 3.4C47.4 2.1 52.4 2.6 56.7 3.4C61.0 4.3 65.1 6.4 69.0 8.5C72.8 10.5 76.9 12.6 79.8 15.6C82.7 18.6 84.7 22.8 86.6 26.5C88.5 30.2 89.8 34.0 91.1 37.9C92.5 41.8 94.4 45.9 94.8 50.0Z" fill="none" stroke="#3f0d05" stroke-opacity=".45" stroke-width="1.2"/>
+          <!-- bordo rialzato: luce in alto a sinistra, ombra in basso a destra -->
+          <path d="M18 24C26 10 46 6 62 7" fill="none" stroke="#f0a58c" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round" filter="url(#waxBlurS)"/>
+          <path d="M90 60C86 78 72 92 52 93" fill="none" stroke="#2e0803" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" filter="url(#waxBlurS)"/>
+          <!-- riflesso -->
+          <ellipse cx="31" cy="25" rx="14" ry="7" transform="rotate(-35 31 25)" fill="#ffd9c8" fill-opacity=".38" filter="url(#waxBlur)"/>
+          <!-- anello impresso dal sigillo -->
+          <circle cx="50.6" cy="50.8" r="35" fill="none" stroke="#f0a58c" stroke-opacity=".4" stroke-width="1.4"/>
+          <circle cx="49.6" cy="49.6" r="35" fill="none" stroke="#2e0803" stroke-opacity=".55" stroke-width="1.4"/>
+          <circle cx="50" cy="50" r="34" fill="url(#waxPress)"/>
+          <circle cx="50" cy="50" r="31" fill="none" stroke="#3f0d05" stroke-opacity=".28" stroke-width=".6" stroke-dasharray="1.2 1.8"/>
+          <!-- monogramma in rilievo -->
+          <g font-family="'Great Vibes','Parisienne',cursive" text-anchor="middle">
+            <text x="51.2" y="61.4" font-size="33" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#2e0803" fill-opacity=".65"><tspan class="sealL1">C</tspan><tspan font-size="21" dy="-1">&amp;</tspan><tspan class="sealL2" dy="1">A</tspan></text>
+            <text x="48.9" y="59.6" font-size="33" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#f2a98f" fill-opacity=".55"><tspan class="sealL1">C</tspan><tspan font-size="21" dy="-1">&amp;</tspan><tspan class="sealL2" dy="1">A</tspan></text>
+            <text x="50" y="60.5" font-size="33" textLength="50" lengthAdjust="spacingAndGlyphs" fill="url(#waxLetter)"><tspan class="sealL1">C</tspan><tspan font-size="21" dy="-1">&amp;</tspan><tspan class="sealL2" dy="1">A</tspan></text>
+          </g>
+        </svg>
+      </div>
     </button>
   </div>
   <p class="hint" id="hint">Tocca la busta per aprirla</p>
@@ -572,16 +624,6 @@
       <p class="msg" id="story"></p>
     </section>
 
-    <section class="invitation-card" aria-label="Partecipazione di matrimonio">
-      <img class="sprig tl" src="fiori-alto.png" alt="">
-      <img class="sprig tr" src="fiori-alto.png" alt="">
-      <p class="invitation-kicker">Annunciano con gioia il loro matrimonio</p>
-      <h2>Carolina e Andrea</h2>
-      <div class="ornament"></div>
-      <p class="invitation-date">2 maggio 2027</p>
-      <p>Vi aspettano per condividere una giornata speciale insieme.</p>
-    </section>
-
     <div class="divider" aria-hidden="true"><svg width="30" height="30" viewBox="-14 -14 28 28"><use href="#flower"/></svg></div>
 
     <section class="block">
@@ -590,7 +632,7 @@
     </section>
 
     <section class="gallery" id="foto-sposi">
-      <h2>Qualche ricordo di noi</h2>
+      <h2>Un cammino, due cuori</h2>
       <p class="lead">Le nostre foto arriveranno presto.</p>
       <div class="gallery-grid">
         <div class="photo-placeholder"><span>Foto degli sposi</span><small>Spazio per la vostra foto</small></div>
@@ -598,17 +640,7 @@
       </div>
     </section>
 
-    <section class="gallery" id="foto-festa">
-      <h2>La festa</h2>
-      <p class="lead">Qui raccoglieremo le foto della giornata e i momenti più belli.</p>
-      <div class="gallery-grid">
-        <div class="photo-placeholder wide"><span>Foto della festa</span><small>Galleria da completare dopo il matrimonio</small></div>
-        <div class="photo-placeholder"><span>Un brindisi</span><small>Foto in arrivo</small></div>
-        <div class="photo-placeholder"><span>Un ricordo</span><small>Foto in arrivo</small></div>
-      </div>
-    </section>
-
-    <div class="qr-wrap">
+    <div class="qr-wrap" id="foto-festa">
       <div class="qr-card">
         <h2>Condividete i vostri scatti</h2>
         <p>Inquadrate il QR code per caricare e condividere le foto della giornata.</p>
@@ -617,21 +649,44 @@
       </div>
     </div>
 
-    <div class="box-wrap">
+    <div class="box-wrap" id="rsvp">
       <div class="box">
         <img class="sprig tl" src="fiori-alto.png" alt="">
         <img class="sprig tr" src="fiori-alto.png" alt="">
         <h2>Ci siete?</h2>
-        <p id="rsvpText"></p>
-        <a class="btn" id="rsvpBtn" href="#">Conferma su WhatsApp</a>
-        <small id="rsvpDeadline"></small>
+        <div id="rsvpBody">
+          <p><strong>Confermate la vostra presenza.</strong><br><span id="rsvpText"></span></p>
+          <form class="rsvp-form" id="rsvpForm" novalidate>
+            <div class="field">
+              <label for="rNome">Nome e cognome</label>
+              <input id="rNome" name="nome" type="text" autocomplete="name" required>
+            </div>
+            <fieldset class="field">
+              <legend>Sarai presente?</legend>
+              <div class="checks">
+                <label class="check"><input type="radio" name="presenza" value="Sì, non posso mancare"> Sì, non posso mancare</label>
+                <label class="check"><input type="radio" name="presenza" value="Purtroppo non riesco"> Purtroppo non riesco</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="rMsg">Un messaggio per gli sposi <span class="opt">(facoltativo)</span></label>
+              <textarea id="rMsg" name="messaggio" rows="4" placeholder="Scrivi qui i tuoi auguri"></textarea>
+            </div>
+            <input class="hp" type="text" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="err" id="rErr" role="alert"></p>
+            <button class="btn" id="rSend" type="submit">Invia la conferma</button>
+          </form>
+        </div>
+        <div id="rsvpDone" hidden>
+          <p id="rsvpDoneText"></p>
+        </div>
       </div>
     </div>
 
     <div class="box-wrap">
       <div class="box" style="background:var(--beige)">
         <h2>Intolleranze e allergie</h2>
-        <p>Scriveteci se avete intolleranze, allergie o un menù particolare, così non ci dimentichiamo di nessuno.</p>
+        <p>Segnalateci se avete intolleranze, allergie o un menù particolare, così non ci dimentichiamo di nessuno.</p>
         <a class="btn ghost" href="#intolleranze">Compila la segnalazione</a>
       </div>
     </div>
@@ -639,17 +694,21 @@
     <div class="divider" aria-hidden="true"><svg width="30" height="30" viewBox="-14 -14 28 28"><use href="#flower"/></svg></div>
 
     <section class="block" id="regalo">
-      <h2>Regalo</h2>
-      <p class="lead" id="giftText"></p>
-      <dl class="gift">
-        <div><dt>Intestato a</dt><dd id="giftName"></dd></div>
-        <div>
-          <dt>IBAN</dt>
-          <dd class="iban" id="giftIban"></dd>
-          <button class="copy" id="copyIban" type="button">Copia IBAN</button>
+      <details class="gift-toggle">
+        <summary><h2>Regalo</h2><span class="chev" aria-hidden="true"></span></summary>
+        <div class="gift-body">
+          <p class="lead" id="giftText"></p>
+          <dl class="gift">
+            <div><dt>Intestato a</dt><dd id="giftName"></dd></div>
+            <div>
+              <dt>IBAN</dt>
+              <dd class="iban" id="giftIban"></dd>
+              <button class="copy" id="copyIban" type="button">Copia IBAN</button>
+            </div>
+            <div><dt>Causale</dt><dd id="giftCausale"></dd></div>
+          </dl>
         </div>
-        <div><dt>Causale</dt><dd id="giftCausale"></dd></div>
-      </dl>
+      </details>
     </section>
   </div>
 
@@ -660,7 +719,7 @@
       <img class="sprig tr" src="fiori-alto.png" alt="">
       <a class="back" href="#invito">Torna all’invito</a>
       <h1>Intolleranze e segnalazioni</h1>
-      <p>Compilate questo modulo: si apre WhatsApp con il messaggio già pronto, vi basta premere invio.</p>
+      <p>Compilate questo modulo: la segnalazione arriva direttamente a noi.</p>
     </header>
 
     <div class="form">
@@ -692,8 +751,9 @@
       </div>
 
       <p class="err" id="fErr" role="alert"></p>
-      <button class="btn" id="fSend" type="button">Invia su WhatsApp</button>
-      <small>Il messaggio arriva direttamente a noi. Non viene salvato da nessuna parte.</small>
+      <input class="hp" type="text" id="fHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" id="fSend" type="button">Invia la segnalazione</button>
+      <p class="done" id="fDone" role="status" hidden></p>
     </div>
   </div>
 
@@ -731,6 +791,7 @@ const CONFIG = {
   eventi: [
     {
       titolo: "Cerimonia",
+      icona: "chiesa",
       ora: "Ore 15:00",
       luogo: "Chiesa Santa Maria Assunta",
       indirizzo: "Via Don Giulio Calvi 1, Scanzorosciate, Bergamo",
@@ -738,6 +799,7 @@ const CONFIG = {
     },
     {
       titolo: "Ricevimento",
+      icona: "tenuta",
       ora: "A seguire",
       luogo: "Tenuta Serradesca",
       indirizzo: "Via Serradesca 6, Scanzorosciate, Bergamo",
@@ -751,10 +813,11 @@ const CONFIG = {
   iban: "IT00 X000 0000 0000 0000 0000 000",           // DA CAMBIARE con il vostro IBAN
   causale: "Regalo di nozze Carolina e Andrea",
 
-  // Numero WhatsApp per conferme e segnalazioni: prefisso senza + e senza spazi (Italia = 39)
-  whatsapp: "393331234567",                   // DA CAMBIARE con il vostro numero
-  rsvpTesto: "Fateci sapere se potete esserci.",
-  rsvpScadenza: "Vi chiediamo di rispondere entro il 2 aprile 2027.",   // DA CONTROLLARE
+  // Indirizzo del modulo Google (vedi le istruzioni in google-apps-script.gs).
+  // Conferme e intolleranze finiscono in un Google Foglio scaricabile in Excel.
+  endpoint: "",                               // DA INCOLLARE dopo aver pubblicato lo script
+
+  rsvpTesto: "Per organizzare al meglio questo giorno speciale vi chiediamo di confermare entro il 1° marzo 2027.",
 
   firma: "Carolina e Andrea"
 };
@@ -767,14 +830,13 @@ const CONFIG = {
   // Titolo e testi
   document.title = `${C.sposa} & ${C.sposo} – Partecipazione di nozze`;
   $("cardNames").textContent = `${C.sposa} & ${C.sposo}`;
-  $("sealInit").textContent = `${C.sposa[0]}&${C.sposo[0]}`;
+  document.querySelectorAll(".sealL1").forEach(el => el.textContent = C.sposa[0]);
+  document.querySelectorAll(".sealL2").forEach(el => el.textContent = C.sposo[0]);
   $("names").innerHTML = `${C.sposa} <span>&amp;</span> ${C.sposo}`;
   $("whenText").textContent = C.dataTesto;
-  $("whereText").textContent = C.luogoBreve;
   $("message").textContent = C.messaggio;
   $("story").textContent = C.storia;
   $("rsvpText").textContent = C.rsvpTesto;
-  $("rsvpDeadline").textContent = C.rsvpScadenza;
   document.querySelectorAll(".sig").forEach(el => el.textContent = C.firma);
 
   // Foto del faro (facoltativa)
@@ -783,11 +845,33 @@ const CONFIG = {
     $("photo").style.backgroundImage = `url("${C.fotoFaro}")`;
   }
 
+  // Piccole icone del programma (chiesa e vigneto/tenuta)
+  const ICONE = {
+    chiesa: `<svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M24 3v7M21 6h6"/>
+      <path d="M17 18l7-8 7 8"/>
+      <path d="M18 18v8M30 18v8"/>
+      <path d="M5 44V30l8-5v19M43 44V30l-8-5v19"/>
+      <path d="M13 44V26h22v18"/>
+      <path d="M20 44v-9a4 4 0 0 1 8 0v9"/>
+      <circle cx="24" cy="21.5" r="2"/>
+      <path d="M3 44h42"/>
+    </svg>`,
+    tenuta: `<svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M24 12c0-4 1-7 4-9"/>
+      <path d="M24 12c-5-5-11-2-12 2 4 3 9 2 12-2z"/>
+      <circle cx="16" cy="21" r="3.2"/><circle cx="24" cy="21" r="3.2"/><circle cx="32" cy="21" r="3.2"/>
+      <circle cx="20" cy="28" r="3.2"/><circle cx="28" cy="28" r="3.2"/>
+      <circle cx="24" cy="35" r="3.2"/>
+      <path d="M24 38v6"/>
+    </svg>`
+  };
+
   // Eventi
   const mapUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
   $("events").innerHTML = C.eventi.map(e => `
     <div class="event">
-      <h3>${e.titolo}</h3>
+      <div class="head">${ICONE[e.icona] || ""}<h3>${e.titolo}</h3></div>
       <p class="time">${e.ora}</p>
       <p>${e.luogo}${e.indirizzo ? "<br>" + e.indirizzo : ""}</p>
       ${e.note ? `<p>${e.note}</p>` : ""}
@@ -814,24 +898,63 @@ const CONFIG = {
     setTimeout(() => btn.textContent = "Copia IBAN", 2200);
   });
 
-  // WhatsApp: conferma presenza
-  const wa = text => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
-  $("rsvpBtn").href = wa(`Ciao ${C.sposa} e ${C.sposo}! Siamo `);
+  // Invio al Foglio Google (tramite Apps Script)
+  async function invia(dati){
+    if (!C.endpoint) throw new Error("no-endpoint");
+    await fetch(C.endpoint, {
+      method: "POST",
+      mode: "no-cors",
+      body: new URLSearchParams(dati)
+    });
+  }
 
-  // WhatsApp: intolleranze
-  $("fSend").addEventListener("click", () => {
+  // Conferma presenza
+  $("rsvpForm").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const f = ev.target, err = $("rErr"), btn = $("rSend");
+    const nome = f.nome.value.trim();
+    const pres = f.querySelector('input[name="presenza"]:checked');
+    if (!nome){ err.textContent = "Scrivi il tuo nome e cognome."; f.nome.focus(); return; }
+    if (!pres){ err.textContent = "Scegli se sarai presente."; return; }
+    err.textContent = "";
+    btn.disabled = true; btn.textContent = "Invio in corso…";
+    try{
+      await invia({tipo:"presenza", nome, presenza:pres.value, messaggio:f.messaggio.value.trim(), sito:f.sito.value});
+      const si = pres.value.startsWith("Sì");
+      $("rsvpDoneText").className = "done";
+      $("rsvpDoneText").textContent = si
+        ? `Grazie ${nome.split(" ")[0]}, non vediamo l’ora di festeggiare con te!`
+        : `Grazie ${nome.split(" ")[0]} per averci avvisato: ci mancherai.`;
+      $("rsvpBody").hidden = true; $("rsvpDone").hidden = false;
+    }catch(e){
+      err.textContent = e.message === "no-endpoint"
+        ? "Il modulo non è ancora attivo."
+        : "Non siamo riusciti a inviare la conferma. Riprova tra poco.";
+      btn.disabled = false; btn.textContent = "Invia la conferma";
+    }
+  });
+
+  // Intolleranze
+  $("fSend").addEventListener("click", async () => {
     const nome = $("fNome").value.trim();
     const n = Math.max(1, parseInt($("fNum").value, 10) || 1);
     const voci = [...document.querySelectorAll('input[name="seg"]:checked')].map(i => i.value);
     const note = $("fNote").value.trim();
-    const err = $("fErr");
+    const err = $("fErr"), btn = $("fSend");
     if (!nome){ err.textContent = "Scrivi il tuo nome e cognome."; $("fNome").focus(); return; }
     if (!voci.length && !note){ err.textContent = "Seleziona almeno una voce oppure scrivi una nota."; return; }
     err.textContent = "";
-    let msg = `Ciao ${C.sposa} e ${C.sposo}! Sono ${nome}. Segnalazione per ${n} ${n === 1 ? "persona" : "persone"}:`;
-    if (voci.length) msg += "\n- " + voci.join("\n- ");
-    if (note) msg += `\nNote: ${note}`;
-    window.open(wa(msg), "_blank", "noopener");
+    btn.disabled = true; btn.textContent = "Invio in corso…";
+    try{
+      await invia({tipo:"intolleranze", nome, persone:n, segnalazioni:voci.join(", "), note, sito:$("fHp").value});
+      $("fDone").textContent = "Grazie, abbiamo ricevuto la segnalazione!";
+      $("fDone").hidden = false; btn.hidden = true;
+    }catch(e){
+      err.textContent = e.message === "no-endpoint"
+        ? "Il modulo non è ancora attivo."
+        : "Non siamo riusciti a inviare la segnalazione. Riprova tra poco.";
+      btn.disabled = false; btn.textContent = "Invia la segnalazione";
+    }
   });
 
   // Countdown
