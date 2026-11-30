@@ -16,7 +16,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Parisienne&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -137,7 +137,7 @@
     background:radial-gradient(circle at 35% 30%, #e8b088, var(--copper) 55%, var(--copper-deep) 100%);
     box-shadow:0 3px 8px rgba(60,30,15,.45), inset 0 0 0 3px rgba(255,225,200,.16), inset 0 0 0 7px rgba(138,76,43,.38);
     display:grid;place-items:center;
-    font:400 clamp(1.45rem,6.5vw,2rem)/1 "Great Vibes",cursive;
+    font:400 clamp(2rem,8vw,2.7rem)/1 "Parisienne",cursive;
     letter-spacing:.04em;color:#542b19;
     text-shadow:0 1px 0 rgba(255,220,190,.55);
     transition:opacity .35s, transform .5s;
@@ -172,11 +172,11 @@
     color:var(--ink);
   }
   .names span{display:block;font-size:.4em;font-style:normal;color:var(--copper);margin:.2em 0}
-  .when{font:500 1.15rem/1.5 var(--sans);margin-top:2.2rem}
-  .where{font:300 1.05rem/1.5 var(--sans);color:var(--muted)}
+  .when{font:italic 500 clamp(2rem,8vw,3rem)/1.2 var(--serif);margin-top:1.6rem;color:var(--ink)}
+  .where{display:none}
 
   .countdown{
-    display:flex;gap:clamp(1rem,5vw,2.4rem);justify-content:center;margin-top:2.2rem;
+    display:flex;gap:clamp(1rem,5vw,2.4rem);justify-content:center;margin-top:1.5rem;
   }
   .countdown div{min-width:3.6rem}
   .countdown b{display:block;font:500 clamp(2rem,8vw,2.8rem)/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
@@ -252,7 +252,37 @@
   .box h2{margin-bottom:.65rem}
   .box p{font:300 1.05rem/1.55 var(--sans);margin-bottom:1.05rem}
   .box small{display:block;margin-top:.75rem;font:300 .9rem/1.5 var(--sans);color:var(--muted)}
-  .box-wrap{max-width:640px;margin:2.2rem auto 0;padding:0 1.5rem}
+  .box-wrap{max-width:640px;margin:1.35rem auto 0;padding:0 1.5rem}
+
+  /* Partecipazione in stile carta avorio */
+  .invitation-card{
+    position:relative;max-width:640px;margin:2.8rem auto 0;padding:2.5rem 1.6rem;
+    text-align:center;background:var(--paper);border:1px solid var(--line);
+    outline:1px solid rgba(205,191,165,.65);outline-offset:-8px;
+    box-shadow:0 12px 30px rgba(75,63,52,.06);overflow:hidden;
+  }
+  .invitation-card .sprig{width:clamp(105px,26vw,165px);opacity:.9}
+  .invitation-card .sprig.tl{top:-8px;left:-8px}
+  .invitation-card .sprig.tr{top:-8px;right:-8px}
+  .invitation-card .invitation-kicker{font:400 .85rem/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:1rem 0}
+  .invitation-card h2{font:400 clamp(2.5rem,10vw,4rem)/1.05 "Parisienne",cursive;margin:1.2rem 0 .4rem}
+  .invitation-card .invitation-date{font:italic 500 clamp(1.7rem,7vw,2.4rem)/1.2 var(--serif);margin:1.2rem 0;color:var(--copper-deep)}
+  .invitation-card .ornament{width:115px;height:1px;background:var(--line);margin:1.2rem auto}
+  .invitation-card p{font:400 1.05rem/1.7 var(--serif);color:var(--ink)}
+
+  .gallery{max-width:760px;margin:0 auto;padding:3rem 1.5rem 0;text-align:center}
+  .gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+  .photo-placeholder{
+    min-height:180px;aspect-ratio:4/5;border:1px dashed #b9aa91;border-radius:4px;
+    background:linear-gradient(145deg,#f3ecdf,#e8e1d3);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:.6rem;padding:1rem;color:var(--muted)
+  }
+  .photo-placeholder.wide{aspect-ratio:16/9;min-height:150px;grid-column:1/-1}
+  .photo-placeholder span{font:italic 500 1.25rem/1.2 var(--serif)}
+  .photo-placeholder small{font:300 .85rem/1.4 var(--sans)}
+  .qr-wrap{max-width:640px;margin:2.5rem auto 0;padding:0 1.5rem}
+  .qr-card{background:var(--paper);border:1px solid var(--line);padding:1.7rem;text-align:center}
+  .qr-placeholder{width:156px;aspect-ratio:1;margin:1rem auto;border:1px dashed #a99a80;background:repeating-linear-gradient(45deg,#f4efe5,#f4efe5 6px,#ebe3d5 6px,#ebe3d5 12px);display:grid;place-items:center;color:var(--muted);font:500 .9rem var(--sans)}
 
   /* Regalo */
   .gift{
@@ -530,8 +560,7 @@
 
       <p class="pre">Ci sposiamo!</p>
       <h1 class="names" id="names">Carolina <span>&amp;</span> Andrea</h1>
-      <p class="when" id="whenText">Domenica 2 maggio 2027</p>
-      <p class="where" id="whereText">Scanzorosciate, Bergamo</p>
+      <p class="when" id="whenText">2 maggio 2027</p>
       <div class="countdown" id="countdown" aria-label="Tempo mancante al matrimonio"></div>
     </header>
 
@@ -543,12 +572,50 @@
       <p class="msg" id="story"></p>
     </section>
 
+    <section class="invitation-card" aria-label="Partecipazione di matrimonio">
+      <img class="sprig tl" src="fiori-alto.png" alt="">
+      <img class="sprig tr" src="fiori-alto.png" alt="">
+      <p class="invitation-kicker">Annunciano con gioia il loro matrimonio</p>
+      <h2>Carolina e Andrea</h2>
+      <div class="ornament"></div>
+      <p class="invitation-date">2 maggio 2027</p>
+      <p>Vi aspettano per condividere una giornata speciale insieme.</p>
+    </section>
+
     <div class="divider" aria-hidden="true"><svg width="30" height="30" viewBox="-14 -14 28 28"><use href="#flower"/></svg></div>
 
     <section class="block">
       <h2>Il programma</h2>
       <div id="events"></div>
     </section>
+
+    <section class="gallery" id="foto-sposi">
+      <h2>Qualche ricordo di noi</h2>
+      <p class="lead">Le nostre foto arriveranno presto.</p>
+      <div class="gallery-grid">
+        <div class="photo-placeholder"><span>Foto degli sposi</span><small>Spazio per la vostra foto</small></div>
+        <div class="photo-placeholder"><span>Un momento insieme</span><small>Spazio per la vostra foto</small></div>
+      </div>
+    </section>
+
+    <section class="gallery" id="foto-festa">
+      <h2>La festa</h2>
+      <p class="lead">Qui raccoglieremo le foto della giornata e i momenti più belli.</p>
+      <div class="gallery-grid">
+        <div class="photo-placeholder wide"><span>Foto della festa</span><small>Galleria da completare dopo il matrimonio</small></div>
+        <div class="photo-placeholder"><span>Un brindisi</span><small>Foto in arrivo</small></div>
+        <div class="photo-placeholder"><span>Un ricordo</span><small>Foto in arrivo</small></div>
+      </div>
+    </section>
+
+    <div class="qr-wrap">
+      <div class="qr-card">
+        <h2>Condividete i vostri scatti</h2>
+        <p>Inquadrate il QR code per caricare e condividere le foto della giornata.</p>
+        <div class="qr-placeholder" aria-label="Segnaposto per QR code">QR CODE</div>
+        <small>Il codice verrà aggiunto qui appena sarà pronto.</small>
+      </div>
+    </div>
 
     <div class="box-wrap">
       <div class="box">
@@ -648,8 +715,8 @@ const CONFIG = {
 
   // Data e ora della cerimonia (formato AAAA-MM-GGTHH:MM:SS)
   dataISO: "2027-05-02T15:00:00",
-  dataTesto: "Domenica 2 maggio 2027 · ore 15:00",
-  luogoBreve: "Chiesa Santa Maria Assunta · Scanzorosciate, Bergamo",
+  dataTesto: "2 maggio 2027",
+  luogoBreve: "",
 
   // Non è stata fornita una foto del faro: resta l’illustrazione originale.
   fotoFaro: "",
