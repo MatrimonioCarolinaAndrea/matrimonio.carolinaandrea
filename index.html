@@ -536,7 +536,8 @@
   }
   .check input{width:1.3rem;height:1.3rem;accent-color:var(--copper-btn);flex:none}
   .err{min-height:1.4rem;font:500 .95rem/1.4 var(--sans);color:#9a2f2f}
-  .form .btn{justify-self:start}
+  .form .btn{justify-self:center}
+  .form .done,.form small,.form .err,.rsvp-form .err{text-align:center}
   .form .done{font:400 1.25rem/1.6 var(--serif);color:var(--ink)}
   .form small{font:300 .9rem/1.5 var(--sans);color:var(--muted)}
 
@@ -560,7 +561,7 @@
     background:linear-gradient(180deg,#efe5d2 0%,#f3ecdd 55%,#efe5d2 100%);
   }
   footer.end .foot-text{
-    position:absolute;left:0;right:0;top:1.5rem;z-index:2;text-align:center;padding:0 1.5rem;
+    position:absolute;left:clamp(112px,24vw,340px);right:0;top:1.5rem;z-index:2;text-align:center;padding:0 1.2rem;
   }
   footer.end .foot-text p{font:400 clamp(2.4rem,10vw,3.6rem)/1.15 "Great Vibes","Parisienne",cursive;color:var(--ink)}
   footer.end .foot-text small{display:block;margin-top:.5rem;font:400 .9rem/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-left:.2em}
@@ -1137,7 +1138,7 @@ const CONFIG = {
 
   // Indirizzo del modulo Google (vedi le istruzioni in google-apps-script.gs).
   // Conferme e intolleranze finiscono in un Google Foglio scaricabile in Excel.
-  endpoint: "",                               // DA INCOLLARE dopo aver pubblicato lo script
+  endpoint: "https://script.google.com/macros/s/AKfycbxLI3N3kWbWPNKEsp979pjcjGZJt6yRwulay-322uyYWbV0emFuk72GKstZ7QgHfIB5FA/exec",
 
   rsvpTesto: "Il vostro sì ci rende ancora più felici. Per organizzare al meglio questo giorno speciale, fateci sapere entro il 1° marzo 2027.",
 
