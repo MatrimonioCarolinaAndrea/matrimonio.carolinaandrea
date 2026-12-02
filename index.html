@@ -373,7 +373,7 @@
   .event{
     position:relative;text-align:center;margin-top:4.6rem;
     background:#fffdf8;border:1px solid rgba(138,76,43,.2);border-radius:14px;
-    box-shadow:0 12px 28px rgba(75,63,52,.10);padding:3.4rem 1.4rem 1.7rem;
+    box-shadow:0 12px 28px rgba(75,63,52,.10);padding:3.4rem 1.4rem 2.3rem;
   }
   #events .event:first-child{margin-top:2.8rem}
   .event + .event::before{
@@ -415,7 +415,7 @@
   .box{
     position:relative;overflow:hidden;
     background:#f0eee3;border:1px solid #ded8c6;border-radius:6px;
-    padding:1.8rem 1.4rem 1.65rem;text-align:center;
+    padding:2rem 1.4rem 2.9rem;text-align:center;
   }
   .box > *{position:relative;z-index:1}
   .box .sprig{z-index:0;opacity:.95;width:clamp(110px,32vw,150px)}
@@ -500,12 +500,40 @@
 
   /* Modulo conferma presenza */
   .rsvp-form{display:grid;gap:1.3rem;text-align:left;margin-top:1.4rem}
-  .rsvp-form .btn{justify-self:center}
+  .rsvp-form .btn{justify-self:center;margin-top:.8rem}
+  .box > a.btn{margin-top:.6rem}
   .opt{font-weight:300;color:var(--muted)}
   .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
   .check:has(input:checked){border-color:var(--copper-btn);background:#fff}
   .box p.done{font:400 1.25rem/1.6 var(--serif);margin:1rem 0 0}
   .btn[disabled]{opacity:.6;cursor:wait;transform:none}
+
+  /* Nota importante e animazioni di conferma */
+  .box .note-box{
+    display:flex;align-items:flex-start;gap:.7rem;text-align:left;margin:1.1rem 0 .4rem;
+    padding:.95rem 1.05rem;border-radius:10px;background:#fff4e2;
+    border:1px solid rgba(178,105,63,.4);border-left:4px solid var(--copper);
+    font:400 1rem/1.5 var(--sans);color:var(--ink);
+  }
+  .note-box .nb-ico{width:22px;height:22px;flex:none;margin-top:.1rem;color:var(--copper-deep)}
+  .box > .hearts{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+  #rsvpDone{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  #rsvpDone[hidden]{display:none}
+  .done-ico{width:78px;height:78px;margin:0 auto .6rem}
+  .done-ico svg{width:100%;height:100%;display:block}
+  .done-ico.yes{animation:donePop .8s cubic-bezier(.2,1.4,.4,1) both, doneBeat 1.6s ease-in-out .9s infinite}
+  .done-ico.no{color:var(--copper-deep);animation:doneFade 1.1s ease both, doneBreathe 4s ease-in-out 1.1s infinite}
+  @keyframes donePop{0%{transform:scale(.15);opacity:0}60%{transform:scale(1.22);opacity:1}100%{transform:scale(1);opacity:1}}
+  @keyframes doneBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+  @keyframes doneFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes doneBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .leaf{position:absolute;left:0;top:0;width:24px;height:32px;opacity:0;animation:leafFall var(--dur,4.5s) ease-in-out var(--delay,0s) forwards}
+  @keyframes leafFall{
+    0%{opacity:0;transform:translate(var(--x0),-34px) rotate(0deg)}
+    12%{opacity:.95}
+    80%{opacity:.9}
+    100%{opacity:0;transform:translate(calc(var(--x0) + var(--dx)),var(--h)) rotate(var(--rot))}
+  }
 
   /* Pagina intolleranze */
   .menu-head{
@@ -519,7 +547,7 @@
   .menu-head p{font:300 1.05rem/1.7 var(--sans);max-width:30rem;margin:0 auto;color:var(--ink)}
   .back{font:400 1rem/1.4 var(--sans);color:var(--copper-deep);text-underline-offset:4px}
 
-  .form{max-width:640px;margin:0 auto;padding:1.5rem 1.5rem 0;display:grid;gap:1.6rem}
+  .form{max-width:640px;margin:0 auto;padding:1.5rem 1.5rem 4rem;display:grid;gap:1.6rem}
   .field{display:grid;gap:.5rem;border:0}
   .field label,.field legend{font:500 1.05rem/1.4 var(--sans);color:var(--ink)}
   .field input[type=text],.field input[type=number],.field textarea{
@@ -536,7 +564,7 @@
   }
   .check input{width:1.3rem;height:1.3rem;accent-color:var(--copper-btn);flex:none}
   .err{min-height:1.4rem;font:500 .95rem/1.4 var(--sans);color:#9a2f2f}
-  .form .btn{justify-self:center}
+  .form .btn{justify-self:center;margin-top:.8rem}
   .form .done,.form small,.form .err,.rsvp-form .err{text-align:center}
   .form .done{font:400 1.25rem/1.6 var(--serif);color:var(--ink)}
   .form small{font:300 .9rem/1.5 var(--sans);color:var(--muted)}
@@ -940,6 +968,7 @@
       <h2>E tu, verrai al nostro matrimonio?</h2>
         <div id="rsvpBody">
           <p><strong>Confermate la vostra presenza.</strong><br><span id="rsvpText"></span></p>
+          <p class="note-box"><svg class="nb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5v5.5M12 16.3v.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span><strong>Nota importante:</strong> ogni componente della famiglia deve confermare la propria presenza con il proprio nome e cognome.</span></p>
           <form class="rsvp-form" id="rsvpForm" novalidate>
             <div class="field">
               <label for="rNome">Nome e cognome</label>
@@ -962,6 +991,7 @@
           </form>
         </div>
         <div id="rsvpDone" hidden>
+          <div id="doneIcon" class="done-ico" aria-hidden="true"></div>
           <p id="rsvpDoneText"></p>
         </div>
       </div>
@@ -1384,6 +1414,52 @@ const CONFIG = {
     });
   }
 
+  // Animazioni di risposta: cuori oro per il sì, foglie d'ulivo che cadono piano per il no
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const ICON_SI = '<svg viewBox="0 0 24 24"><use href="#heartGold"/></svg>';
+  const ICON_NO = '<svg viewBox="0 0 24 24"><path d="M12 20.6s-8.2-5.1-8.2-11.2a4.7 4.7 0 0 1 8.2-3.1 4.7 4.7 0 0 1 8.2 3.1c0 6.1-8.2 11.2-8.2 11.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  function cuoriNelBox(box, ox, oy){
+    if (reduceMotion) return;
+    const layer = document.createElement("div"); layer.className = "hearts"; box.appendChild(layer);
+    for (let i = 0; i < 34; i++){
+      const s = 14 + Math.random() * 20;
+      const el = document.createElementNS(SVGNS, "svg");
+      el.setAttribute("viewBox", "0 0 24 24"); el.setAttribute("class", "heart");
+      el.innerHTML = '<use href="#heartGold"/>';
+      const st = el.style;
+      st.setProperty("--s", s + "px");
+      st.setProperty("--x0", (ox + (Math.random() - 0.5) * 140 - s / 2) + "px");
+      st.setProperty("--y0", oy + "px");
+      st.setProperty("--dx", ((Math.random() - 0.5) * 280) + "px");
+      st.setProperty("--dy", (-(140 + Math.random() * Math.max(200, box.offsetHeight * 0.75))) + "px");
+      st.setProperty("--rot", ((Math.random() - 0.5) * 80) + "deg");
+      st.setProperty("--delay", (Math.random() * 0.9) + "s");
+      st.setProperty("--dur", (1.8 + Math.random() * 1.2) + "s");
+      layer.appendChild(el);
+    }
+    setTimeout(() => layer.remove(), 5500);
+  }
+  function fogliePiano(box){
+    if (reduceMotion) return;
+    const layer = document.createElement("div"); layer.className = "hearts"; box.appendChild(layer);
+    const W = box.offsetWidth, H = box.offsetHeight, colori = ["#93ad8e", "#b3c6ab", "#9db190", "#c4d1b7"];
+    for (let i = 0; i < 18; i++){
+      const el = document.createElementNS(SVGNS, "svg");
+      el.setAttribute("viewBox", "0 0 24 32"); el.setAttribute("class", "leaf");
+      el.innerHTML = '<path d="M12 32C21 25 21 11 12 2C3 11 3 25 12 32Z" fill="' + colori[i % 4] + '" stroke="#6f8a6b" stroke-width=".5"/><path d="M12 30V6" stroke="#5f7d5c" stroke-width=".6" fill="none" opacity=".6"/>';
+      const st = el.style;
+      st.setProperty("--x0", (Math.random() * (W - 30)) + "px");
+      st.setProperty("--dx", ((Math.random() - 0.5) * 100) + "px");
+      st.setProperty("--rot", ((Math.random() - 0.5) * 600) + "deg");
+      st.setProperty("--h", (H + 40) + "px");
+      st.setProperty("--delay", (Math.random() * 1.8) + "s");
+      st.setProperty("--dur", (3.8 + Math.random() * 2) + "s");
+      layer.appendChild(el);
+    }
+    setTimeout(() => layer.remove(), 8200);
+  }
+
   // Conferma presenza
   $("rsvpForm").addEventListener("submit", async ev => {
     ev.preventDefault();
@@ -1401,7 +1477,16 @@ const CONFIG = {
       $("rsvpDoneText").textContent = si
         ? `Grazie ${nome.split(" ")[0]}, non vediamo l’ora di festeggiare con te!`
         : `Grazie ${nome.split(" ")[0]} per averci avvisato: ci mancherai.`;
+      // la pagina resta ferma: il blocco "grazie" occupa lo stesso spazio del modulo
+      const box = $("rsvpDone").closest(".box");
+      const br = btn.getBoundingClientRect(), bb = box.getBoundingClientRect();
+      $("rsvpDone").style.minHeight = $("rsvpBody").offsetHeight + "px";
+      $("doneIcon").className = "done-ico " + (si ? "yes" : "no");
+      $("doneIcon").innerHTML = si ? ICON_SI : ICON_NO;
       $("rsvpBody").hidden = true; $("rsvpDone").hidden = false;
+      $("rsvpDone").scrollIntoView({ block: "nearest", behavior: "smooth" });
+      if (si) cuoriNelBox(box, br.left - bb.left + br.width / 2, br.top - bb.top + br.height / 2);
+      else fogliePiano(box);
     }catch(e){
       err.textContent = e.message === "no-endpoint"
         ? "Il modulo non è ancora attivo."
