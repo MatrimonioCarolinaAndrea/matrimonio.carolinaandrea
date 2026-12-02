@@ -133,19 +133,19 @@
   .pocket{
     position:absolute;inset:0;z-index:2;
     background:var(--env-photo,linear-gradient(180deg,#d9c7a1,#c3ab7f)) center/100% 100% no-repeat;
-    clip-path:polygon(0 2.7%,44% 45.8%,57.2% 48.6%,97.7% 0,100% 0,100% 100%,0 100%);
+    clip-path:polygon(0 1.9%,52.5% 53.4%,97.7% 0,100% 0,100% 100%,0 100%);
   }
   .flap{
-    position:absolute;left:0;top:0;width:100%;height:48.6%;z-index:3;
+    position:absolute;left:0;top:0;width:100%;height:54.2%;z-index:3;
     transform-origin:50% 0;
     transition:transform .7s cubic-bezier(.5,0,.2,1), z-index 0s .35s;
   }
   .flap > div{
     position:absolute;inset:0;
-    clip-path:polygon(0 0,97.7% 0,57.2% 100%,44% 94.2%,0 5.6%);
+    clip-path:polygon(0 0,97.7% 0,52.5% 100%,0 5%);
     transition:opacity 0s .35s;
   }
-  .flap .ff{background:var(--env-photo,linear-gradient(180deg,#dfcea8,#cbb489)) 0 0/100% 205.8% no-repeat}
+  .flap .ff{background:var(--env-photo,linear-gradient(180deg,#dfcea8,#cbb489)) 0 0/100% 184.5% no-repeat}
   .flap .fb{
     background:linear-gradient(180deg,rgba(20,30,15,0),rgba(20,30,15,.2)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='%23ffffff' fill-opacity='.15'%3E%3Cpath d='M8 26C10 18 16 14 22 14C21 21 16 27 8 26Z'/%3E%3Cpath d='M28 12C29 7 33 4 37 4C36 9 33 13 28 12Z'/%3E%3C/g%3E%3Cg fill='%23000000' fill-opacity='.06'%3E%3Cpath d='M26 34C27 30 30 28 34 28C33 32 30 35 26 34Z'/%3E%3Cpath d='M2 8C3 4 6 2 10 2C9 6 6 9 2 8Z'/%3E%3C/g%3E%3C/svg%3E") 0 0/40px 40px,#a7b79d;
     opacity:0;
@@ -517,7 +517,7 @@
   }
   .note-box .nb-ico{width:22px;height:22px;flex:none;margin-top:.1rem;color:var(--copper-deep)}
   .box > .hearts{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
-  #rsvpDone{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  #rsvpDone{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.8rem 0 .2rem}
   #rsvpDone[hidden]{display:none}
   .done-ico{width:78px;height:78px;margin:0 auto .6rem}
   .done-ico svg{width:100%;height:100%;display:block}
@@ -971,7 +971,7 @@
           <p class="note-box"><svg class="nb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5v5.5M12 16.3v.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span><strong>Nota importante:</strong> ogni componente della famiglia deve confermare la propria presenza con il proprio nome e cognome.</span></p>
           <form class="rsvp-form" id="rsvpForm" novalidate>
             <div class="field">
-              <label for="rNome">Nome e cognome</label>
+              <label for="rNome">Nome e cognome <span class="opt">(una sola persona: ogni familiare compila il proprio modulo)</span></label>
               <input id="rNome" name="nome" type="text" autocomplete="name" required>
             </div>
             <fieldset class="field">
@@ -1477,15 +1477,14 @@ const CONFIG = {
       $("rsvpDoneText").textContent = si
         ? `Grazie ${nome.split(" ")[0]}, non vediamo l’ora di festeggiare con te!`
         : `Grazie ${nome.split(" ")[0]} per averci avvisato: ci mancherai.`;
-      // la pagina resta ferma: il blocco "grazie" occupa lo stesso spazio del modulo
+      // il riquadro diventa compatto e la pagina si porta lì: si vede subito il grazie
       const box = $("rsvpDone").closest(".box");
-      const br = btn.getBoundingClientRect(), bb = box.getBoundingClientRect();
-      $("rsvpDone").style.minHeight = $("rsvpBody").offsetHeight + "px";
       $("doneIcon").className = "done-ico " + (si ? "yes" : "no");
       $("doneIcon").innerHTML = si ? ICON_SI : ICON_NO;
       $("rsvpBody").hidden = true; $("rsvpDone").hidden = false;
-      $("rsvpDone").scrollIntoView({ block: "nearest", behavior: "smooth" });
-      if (si) cuoriNelBox(box, br.left - bb.left + br.width / 2, br.top - bb.top + br.height / 2);
+      box.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+      const ir = $("doneIcon").getBoundingClientRect(), bb = box.getBoundingClientRect();
+      if (si) cuoriNelBox(box, ir.left - bb.left + ir.width / 2, ir.top - bb.top + ir.height / 2);
       else fogliePiano(box);
     }catch(e){
       err.textContent = e.message === "no-endpoint"
